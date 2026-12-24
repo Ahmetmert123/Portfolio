@@ -3,98 +3,105 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mert — Product & Editorial Archive</title>
+  <title>Mert — Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0c0d;
-      --surface: #121214;
-      --ink: #f3f2ee;
-      --muted: #9b9993;
-      --line: rgba(243, 242, 238, 0.14);
-      --accent: #ffffff;
+      --bg: #0b0b0c;
+      --surface: #111113;
+      --ink: #f4f3ef;
+      --muted: #9c9a94;
+      --line: rgba(244, 243, 239, 0.14);
+      --grain-opacity: 0.55;
+      --contrast: 1.18;
     }
 
     * { box-sizing: border-box; }
-
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Instrument Sans", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
     header.topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 0;
+      padding: 20px 0;
       border-bottom: 1px solid var(--line);
       font-size: 12px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
-    header.topbar a {
-      color: var(--ink);
-      text-decoration: none;
-      opacity: 0.85;
-    }
-
+    header.topbar a { color: var(--ink); text-decoration: none; opacity: 0.85; }
     header.topbar a:hover { opacity: 1; }
 
-    .hero {
+    .banner {
       position: relative;
-      margin: 36px 0 56px;
+      margin: 32px 0 56px;
       border: 1px solid var(--line);
       background: var(--surface);
       overflow: hidden;
-      min-height: 440px;
+      min-height: 480px;
       display: grid;
       align-items: end;
     }
 
-    .hero-media {
+    .banner-panels {
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(to bottom, rgba(12,12,13,0.12) 0%, rgba(12,12,13,0.55) 62%, rgba(12,12,13,0.96) 100%),
-        url("/media/portfolio/1798149957566-5499d332.png") center 25% / cover no-repeat;
-      filter: grayscale(100%) contrast(1.18);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
     }
 
-    /* Aşağı doğru yoğunlaşan film grain katmanı */
-    .hero-grain {
+    .panel {
+      background-size: cover;
+      background-position: center 22%;
+      filter: grayscale(100%) contrast(var(--contrast));
+    }
+
+    .panel-left { border-right: 1px solid rgba(255,255,255,0.08); }
+
+    .banner-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11,11,12,0.12) 0%,
+        rgba(11,11,12,0.48) 56%,
+        rgba(11,11,12,0.97) 100%
+      );
+    }
+
+    .banner-grain {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255,255,255,0.22) 0.65px, transparent 0.65px);
+      background-image: radial-gradient(rgba(255,255,255,0.28) 0.7px, transparent 0.7px);
       background-size: 3px 3px;
-      opacity: 0.42;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 15%, rgba(0,0,0,0.65) 58%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 15%, rgba(0,0,0,0.65) 58%, #000 100%);
+      opacity: var(--grain-opacity);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 10%, rgba(0,0,0,0.6) 55%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 10%, rgba(0,0,0,0.6) 55%, #000 100%);
     }
 
-    .hero-content {
+    .banner-copy {
       position: relative;
       z-index: 2;
-      padding: 40px;
-      max-width: 720px;
+      padding: 44px;
+      max-width: 760px;
     }
 
     .eyebrow {
       font-size: 11px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 12px;
@@ -111,10 +118,10 @@
 
     .lead {
       margin: 0;
-      color: rgba(243, 242, 238, 0.82);
       font-size: 16px;
       line-height: 1.55;
-      max-width: 54ch;
+      color: rgba(244,243,239,0.84);
+      max-width: 56ch;
     }
 
     .section-head {
@@ -126,79 +133,123 @@
       margin-bottom: 24px;
     }
 
-    .section-head h2 {
-      margin: 0;
-      font-family: "Newsreader", Georgia, serif;
-      font-weight: 400;
-      font-size: 28px;
-    }
-
-    .count {
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    .section-head h2 { margin: 0; font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 28px; }
+    .count { font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 24px;
-      margin-bottom: 80px;
+      margin-bottom: 72px;
     }
 
-    .card {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-img {
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.12);
-      background: #18181b;
-      display: block;
-    }
-
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .card-title {
-      margin: 0;
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 24px;
-      font-weight: 400;
-    }
-
-    .card-summary {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-    }
+    .card { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; }
+    .card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(100%) contrast(var(--contrast)); }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .card-title { margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 24px; font-weight: 400; }
+    .card-summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
 
     footer {
       border-top: 1px solid var(--line);
-      padding: 28px 0 48px;
+      padding: 24px 0 44px;
       display: flex;
       justify-content: space-between;
       color: var(--muted);
       font-size: 12px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 760px) {
+      .banner-panels { grid-template-columns: 1fr; }
+      .banner-copy { padding: 28px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a href="/">MERT / ARCHIVE</a>
+      <a href="/" id="brand-title">MERT / ARCHIVE</a>
       <nav style="display:flex; gap:20px;">
-        <a
+        <a href="#work">Projeler</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+    </header>
+
+    <section class="banner">
+      <div class="banner-panels">
+        <div class="panel panel-left" id="panel-left"></div>
+        <div class="panel panel-right" id="panel-right"></div>
+      </div>
+      <div class="banner-vignette"></div>
+      <div class="banner-grain"></div>
+      <div class="banner-copy">
+        <div class="eyebrow" id="eyebrow"></div>
+        <h1 id="hero-title"></h1>
+        <p class="lead" id="hero-lead"></p>
+      </div>
+    </section>
+
+    <main id="work">
+      <div class="section-head">
+        <h2>Seçili Projeler</h2>
+        <span class="count" id="item-count">YÜKLENİYOR</span>
+      </div>
+      <div class="grid" id="items"></div>
+    </main>
+
+    <footer>
+      <span id="footer-left">İSTANBUL</span>
+      <span>D1 + R2</span>
+    </footer>
+  </div>
+
+  <script>
+    async function boot() {
+      const res = await fetch("/api/content");
+      const data = await res.json();
+      const s = data.settings || {};
+
+      document.getElementById("brand-title").textContent = s.brand_title || "MERT / ARCHIVE";
+      document.getElementById("eyebrow").textContent = s.eyebrow || "";
+      document.getElementById("hero-title").textContent = s.hero_title || "";
+      document.getElementById("hero-lead").textContent = s.hero_lead || "";
+      document.getElementById("footer-left").textContent = s.footer_left || "İSTANBUL";
+
+      if (s.left_image_url) {
+        document.getElementById("panel-left").style.backgroundImage = `url("${s.left_image_url}")`;
+      }
+      if (s.right_image_url) {
+        document.getElementById("panel-right").style.backgroundImage = `url("${s.right_image_url}")`;
+      }
+
+      document.documentElement.style.setProperty("--grain-opacity", String(s.grain_opacity ?? 0.55));
+      document.documentElement.style.setProperty("--contrast", String(s.contrast_level ?? 1.18));
+
+      const items = Array.isArray(data.items) ? data.items : [];
+      document.getElementById("item-count").textContent = `${items.length} KAYIT`;
+      const grid = document.getElementById("items");
+
+      if (!items.length) {
+        grid.innerHTML = `<article class="card"><div class="card-body"><h3 class="card-title">Henüz kayıt yok</h3><p class="card-summary">Admin panelinden içerik ekleyebilirsin.</p></div></article>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="card">
+          ${item.image_url ? `<img class="card-img" src="${esc(item.image_url)}" alt="${esc(item.title)}" loading="lazy" />` : ""}
+          <div class="card-body">
+            <h3 class="card-title">${esc(item.title || "")}</h3>
+            <p class="card-summary">${esc(item.summary || "")}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function esc(v) {
+      return String(v).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    boot();
+  </script>
+</body>
+</html>
