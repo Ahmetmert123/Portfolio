@@ -37,12 +37,23 @@ async function verifySession(request, env) {
   return token === expected;
 }
 
+const DEFAULT_SETTINGS = {
+  brand_title: "MERT / ARCHIVE",
+  eyebrow: "Product & Project Management · Visual Direction",
+  hero_title: "Sade, keskin ve kalıcı iz bırakan işler.",
+  hero_lead: "Donanım odaklı LED ekran üretim süreçleri, kontrol sistemleri ve editoryal arayüzler arasında kurulan seçili arşiv.",
+  left_image_url: "/media/portfolio/1798149957566-5499d332.png",
+  right_image_url: "/media/portfolio/1798149957566-5499d332.png",
+  grain_opacity: 0.55,
+  contrast_level: 1.18,
+  footer_left: "İSTANBUL"
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
 
-    // 1. Health & Public Content
     if (pathname === "/api/health") {
       return Response.json({
         ok: true,
@@ -55,19 +66,29 @@ export default {
 
     if (pathname === "/api/content" && request.method === "GET") {
       try {
-        if (!env.DB) return Response.json({ ok: true, items: [], source: "no-db" });
-        const { results } = await env.DB
+        if (!env.DB) {
+          return Response.json({ ok: true, items: [], settings: DEFAULT_SETTINGS, source: "no-db" });
+        }
+        const { results: items } = await env.DB
           .prepare(
             "SELECT id, title, summary, image_url, sort_order FROM portfolio_items ORDER BY sort_order ASC, id DESC"
           )
           .all();
-        return Response.json({ ok: true, items: results ?? [], source: "d1" });
+
+        let settings = DEFAULT_SETTINGS;
+        try {
+          const row = await env.DB.prepare("SELECT * FROM site_settings WHERE id = 1").first();
+          if (row) settings = { ...DEFAULT_SETTINGS, ...row };
+        } catch {
+          // site_settings henüz oluşturulmadıysa varsayılanlarla devam et
+        }
+
+        return Response.json({ ok: true, items: items ?? [], settings, source: "d1" });
       } catch (err) {
-        return Response.json({ ok: true, items: [], source: "fallback", error: String(err) });
+        return Response.json({ ok: true, items: [], settings: DEFAULT_SETTINGS, source: "fallback", error: String(err) });
       }
     }
 
-    // R2 Media Serving
     if (pathname.startsWith("/media/") && request.method === "GET") {
       if (!env.MEDIA) return new Response("Not found", { status: 404 });
       const key = decodeURIComponent(pathname.slice("/media/".length));
@@ -80,7 +101,6 @@ export default {
       return new Response(obj.body, { headers });
     }
 
-    // 2. Admin Auth
     if (pathname === "/api/admin/login" && request.method === "POST") {
       const { password } = await request.json().catch(() => ({}));
       if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
@@ -107,13 +127,49 @@ export default {
       });
     }
 
-    // Protect all remaining /api/admin/* endpoints
     if (pathname.startsWith("/api/admin/")) {
       const isAuthed = await verifySession(request, env);
       if (!isAuthed) return Response.json({ ok: false, error: "Yetkisiz." }, { status: 401 });
     }
 
-    // 3. R2 Image Upload
+    if (pathname === "/api/admin/settings" && request.method === "GET") {
+      const row = await env.DB.prepare("SELECT * FROM site_settings WHERE id = 1").first().catch(() => null);
+      return Response.json({ ok: true, settings: { ...DEFAULT_SETTINGS, ...(row || {}) } });
+    }
+
+    if (pathname === "/api/admin/settings" && request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      const s = { ...DEFAULT_SETTINGS, ...body };
+      await env.DB.prepare(`
+        INSERT INTO site_settings (
+          id, brand_title, eyebrow, hero_title, hero_lead,
+          left_image_url, right_image_url, grain_opacity, contrast_level, footer_left, updated_at
+        ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        ON CONFLICT(id) DO UPDATE SET
+          brand_title = excluded.brand_title,
+          eyebrow = excluded.eyebrow,
+          hero_title = excluded.hero_title,
+          hero_lead = excluded.hero_lead,
+          left_image_url = excluded.left_image_url,
+          right_image_url = excluded.right_image_url,
+          grain_opacity = excluded.grain_opacity,
+          contrast_level = excluded.contrast_level,
+          footer_left = excluded.footer_left,
+          updated_at = CURRENT_TIMESTAMP
+      `).bind(
+        s.brand_title,
+        s.eyebrow,
+        s.hero_title,
+        s.hero_lead,
+        s.left_image_url,
+        s.right_image_url,
+        Number(s.grain_opacity ?? 0.55),
+        Number(s.contrast_level ?? 1.18),
+        s.footer_left
+      ).run();
+      return Response.json({ ok: true, settings: s });
+    }
+
     if (pathname === "/api/admin/upload" && request.method === "POST") {
       if (!env.MEDIA) return Response.json({ ok: false, error: "R2 binding eksik." }, { status: 500 });
       const form = await request.formData();
@@ -134,7 +190,6 @@ export default {
       });
     }
 
-    // 4. Prompt -> JSON Patch (Preview) via Gemini
     if (pathname === "/api/admin/ai-patch" && request.method === "POST") {
       const { prompt } = await request.json().catch(() => ({}));
       if (!prompt) return Response.json({ ok: false, error: "Prompt boş olamaz." }, { status: 400 });
@@ -196,7 +251,6 @@ export default {
       return Response.json({ ok: true, patch });
     }
 
-    // 5. Apply JSON Patch to D1
     if (pathname === "/api/admin/apply" && request.method === "POST") {
       const { ops } = await request.json().catch(() => ({}));
       if (!Array.isArray(ops)) {
