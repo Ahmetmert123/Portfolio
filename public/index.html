@@ -3,35 +3,202 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ahmet Mert Özcan — Portfolio</title>
+  <title>Mert — Product & Editorial Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
-    body { margin: 0; background: #080808; color: #f5f5f5; font-family: system-ui, sans-serif; padding: 48px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { border: 1px solid #262626; border-radius: 12px; padding: 16px; background: #111; }
-    .muted { color: #9ca3af; }
+    :root {
+      --bg: #0c0c0d;
+      --surface: #121214;
+      --ink: #f3f2ee;
+      --muted: #9b9993;
+      --line: rgba(243, 242, 238, 0.14);
+      --accent: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    header.topbar a {
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.85;
+    }
+
+    header.topbar a:hover { opacity: 1; }
+
+    .hero {
+      position: relative;
+      margin: 36px 0 56px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+      min-height: 440px;
+      display: grid;
+      align-items: end;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(12,12,13,0.12) 0%, rgba(12,12,13,0.55) 62%, rgba(12,12,13,0.96) 100%),
+        url("/media/portfolio/1798149957566-5499d332.png") center 25% / cover no-repeat;
+      filter: grayscale(100%) contrast(1.18);
+    }
+
+    /* Aşağı doğru yoğunlaşan film grain katmanı */
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.22) 0.65px, transparent 0.65px);
+      background-size: 3px 3px;
+      opacity: 0.42;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 15%, rgba(0,0,0,0.65) 58%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 15%, rgba(0,0,0,0.65) 58%, #000 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 40px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: rgba(243, 242, 238, 0.82);
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 54ch;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 400;
+      font-size: 28px;
+    }
+
+    .count {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.12);
+      background: #18181b;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .card-summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 48px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
   </style>
 </head>
 <body>
-  <h1>Ahmet Mert Özcan</h1>
-  <p class="muted">Product &amp; Project Manager — Emkotech / EmkoLed</p>
-  <div id="list" class="grid"></div>
-  <script>
-    fetch("/api/content")
-      .then(r => r.json())
-      .then(data => {
-        const el = document.getElementById("list");
-        if (!data.items || data.items.length === 0) {
-          el.innerHTML = '<div class="card"><p class="muted">Henüz D1 kaydı yok. Sıradaki adımda şema ve paneli ekleyeceğiz.</p></div>';
-          return;
-        }
-        el.innerHTML = data.items.map(item => `
-          <article class="card">
-            ${item.image_url ? `<img src="${item.image_url}" alt="${item.title}" style="width:100%;border-radius:8px;margin-bottom:12px;" />` : ""}
-            <h3>${item.title}</h3>
-            <p class="muted">${item.summary || ""}</p>
-          </article>
-        `).join("");
-      });
-  </script>
-</body>
-</html>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="/">MERT / ARCHIVE</a>
+      <nav style="display:flex; gap:20px;">
+        <a
