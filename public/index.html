@@ -2,252 +2,403 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mert — Archive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERT — Ürün &amp; Proje Yöneticisi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0b0c;
+      --bg: #0a0a0b;
       --surface: #111113;
       --ink: #f4f3ef;
-      --muted: #9c9a94;
+      --muted: #9a9891;
       --line: rgba(244, 243, 239, 0.14);
-      --grain-opacity: 0.55;
-      --contrast: 1.18;
+      --line-strong: rgba(244, 243, 239, 0.3);
+      --accent-blue: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
+      --accent-blue-glow: rgba(56, 189, 248, 0.28);
+      --grain-opacity: 0.58;
+      --hero-parallax: 0px;
+      --hero-scale: 1.04;
+      --radius-lg: 24px;
+      --radius-md: 20px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: dark;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: hidden; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; color: inherit; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Instrument Sans", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+    .preloader { position: fixed; inset: 0; z-index: 100; background: #050506; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: transform 0.9s var(--ease-out); }
+    .preloader.is-done { transform: translateY(-100%); pointer-events: none; }
+    .preloader-brand { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.04em; }
+    .preloader-meta { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+    .preloader-bar { width: 140px; height: 1px; background: rgba(244,243,239,0.16); overflow: hidden; }
+    .preloader-bar-fill { width: 100%; height: 100%; background: var(--accent-blue); transform-origin: left; transform: scaleX(0); animation: bar 0.9s var(--ease-out) forwards; }
+    @keyframes bar { to { transform: scaleX(1); } }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; border-bottom: 1px solid var(--line); background: rgba(10,10,11,0.78); backdrop-filter: blur(14px); }
+    .topbar-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent-blue); box-shadow: 0 0 12px var(--accent-blue-glow); }
+    .nav-links { display: none; gap: 28px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .clock-pill { display: none; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
+    .btn-pill { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+    .btn-pill:hover { border-color: var(--line-strong); background: rgba(244,243,239,0.06); }
+    .btn-pill-solid { background: var(--accent-blue); color: #fff; border-color: transparent; }
+    @media (min-width: 768px) { .nav-links { display: flex; } .clock-pill { display: inline-flex; } }
 
-    header.topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line); padding: 96px 24px 64px; }
+    .hero-bg { position: absolute; inset: 0; background: #121214 center 26% / cover no-repeat; filter: grayscale(100%) contrast(1.22) brightness(0.72); transform: translate3d(0, var(--hero-parallax), 0) scale(var(--hero-scale)); }
+    .hero-vignette { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(10,10,11,0.18) 0%, rgba(10,10,11,0.68) 65%, rgba(10,10,11,0.96) 100%), linear-gradient(to bottom, rgba(10,10,11,0.45) 0%, rgba(10,10,11,0.15) 45%, rgba(10,10,11,0.96) 100%); }
+    .hero-grain { position: absolute; inset: 0; pointer-events: none; opacity: var(--grain-opacity); background-image: radial-gradient(rgba(244,243,239,0.34) 0.75px, transparent 0.75px), radial-gradient(rgba(244,243,239,0.2) 1px, transparent 1px); background-size: 3px 3px, 5px 5px; mask-image: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 55%, #000 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 55%, #000 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 960px; text-align: center; }
+    .hero-eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+    .hero-title { margin: 0; font-size: clamp(4.2rem, 15vw, 11rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; }
+    .hero-tagline { margin: 24px auto 0; max-width: 58ch; font-size: clamp(0.95rem, 1.8vw, 1.2rem); color: rgba(244,243,239,0.82); }
+    .hero-bottom { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 2; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 
-    header.topbar a { color: var(--ink); text-decoration: none; opacity: 0.85; }
-    header.topbar a:hover { opacity: 1; }
+    .section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+    .section-eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; background: var(--accent-blue); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+    .section-title { margin: 12px 0 0; font-size: clamp(2.1rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+    .section-title span { color: var(--muted); }
+    .section-sub { margin: 14px 0 0; max-width: 60ch; font-size: 15px; color: var(--muted); }
 
-    .banner {
-      position: relative;
-      margin: 32px 0 56px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      overflow: hidden;
-      min-height: 480px;
-      display: grid;
-      align-items: end;
-    }
+    .cv-list { margin-top: 48px; border-top: 1px solid var(--line); }
+    .cv-item { border-bottom: 1px solid var(--line); }
+    .cv-trigger { width: 100%; background: transparent; border: 0; padding: 28px 8px; text-align: left; cursor: pointer; display: grid; grid-template-columns: 1fr; gap: 12px; align-items: center; }
+    @media (min-width: 860px) { .cv-trigger { grid-template-columns: 190px 1.2fr 1.6fr 140px; gap: 24px; } }
+    .cv-date { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .cv-role { margin: 0; font-size: 20px; font-weight: 600; }
+    .cv-company, .cv-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+    .cv-city-wrap { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    @media (min-width: 860px) { .cv-city-wrap { justify-content: flex-end; } }
+    .cv-chevron { width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; transition: 0.3s var(--ease-out); }
+    .cv-item.is-open .cv-chevron { transform: rotate(180deg); background: var(--accent-blue); color: #fff; border-color: transparent; }
+    .cv-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s var(--ease-out); }
+    .cv-item.is-open .cv-panel { grid-template-rows: 1fr; }
+    .cv-panel-inner { overflow: hidden; }
+    .cv-prose-wrap { margin: 0 8px 28px; padding: 28px 30px; border-radius: 22px; background: #141418; border: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 860px) { .cv-prose-wrap { grid-template-columns: 1.55fr 0.9fr; gap: 36px; } }
+    .cv-prose-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.75; color: rgba(244,243,239,0.88); }
+    .cv-highlights { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+    .cv-highlights li { position: relative; padding-left: 20px; font-size: 14px; color: var(--muted); }
+    .cv-highlights li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 999px; background: var(--accent-blue); }
+    .cv-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .cv-meta-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .cv-meta-val { font-size: 13.5px; font-weight: 600; }
+    .cv-project-link { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: #0b0b0d; font-size: 13px; margin-top: 8px; }
 
-    .banner-panels {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
+    .archive-head { display: flex; flex-direction: column; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    @media (min-width: 900px) { .archive-head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-tab { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 9px 16px; font-size: 12px; cursor: pointer; }
+    .filter-tab.is-active { background: var(--accent-blue); color: #fff; border-color: transparent; font-weight: 600; }
+    .archive-meta { margin: 20px 0 24px; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 680px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+    .project-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; cursor: pointer; transition: 0.3s var(--ease-out); }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+    .project-thumb-wrap { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--line); background: #17171a; }
+    .project-thumb { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.18); }
+    .project-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .project-meta { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .project-title { margin: 0; font-size: 20px; font-weight: 600; }
+    .project-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .project-cta { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; background: var(--accent-blue); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-    .panel {
-      background-size: cover;
-      background-position: center 22%;
-      filter: grayscale(100%) contrast(var(--contrast));
-    }
-
-    .panel-left { border-right: 1px solid rgba(255,255,255,0.08); }
-
-    .banner-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(11,11,12,0.12) 0%,
-        rgba(11,11,12,0.48) 56%,
-        rgba(11,11,12,0.97) 100%
-      );
-    }
-
-    .banner-grain {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255,255,255,0.28) 0.7px, transparent 0.7px);
-      background-size: 3px 3px;
-      opacity: var(--grain-opacity);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 10%, rgba(0,0,0,0.6) 55%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 10%, rgba(0,0,0,0.6) 55%, #000 100%);
-    }
-
-    .banner-copy {
-      position: relative;
-      z-index: 2;
-      padding: 44px;
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      font-family: "Newsreader", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(40px, 6vw, 72px);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.55;
-      color: rgba(244,243,239,0.84);
-      max-width: 56ch;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-      margin-bottom: 24px;
-    }
-
-    .section-head h2 { margin: 0; font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 28px; }
-    .count { font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-      margin-bottom: 72px;
-    }
-
-    .card { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; }
-    .card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(100%) contrast(var(--contrast)); }
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-    .card-title { margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 24px; font-weight: 400; }
-    .card-summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 24px 0 44px;
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-    }
-
-    @media (max-width: 760px) {
-      .banner-panels { grid-template-columns: 1fr; }
-      .banner-copy { padding: 28px; }
-    }
+    .case-view { display: none; padding: 96px 0 80px; min-height: 100vh; }
+    body.is-project-view .portfolio-shell { display: none; }
+    body.is-project-view .case-view { display: block; }
+    .case-hero { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 21/9; max-height: 520px; background: var(--surface); }
+    .case-hero img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.16); }
+    .case-header { margin-top: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); display: grid; gap: 20px; }
+    @media (min-width: 860px) { .case-header { grid-template-columns: 1.6fr 1fr; align-items: end; } }
+    .case-title { margin: 10px 0 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; }
+    .case-meta-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+    .case-body { margin-top: 40px; display: grid; gap: 36px; }
+    @media (min-width: 900px) { .case-body { grid-template-columns: 1.55fr 0.95fr; gap: 48px; } }
+    .case-section h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .case-section p { margin: 0 0 16px; font-size: 16px; line-height: 1.78; color: rgba(244,243,239,0.88); }
+    .case-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .case-metric-box { padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+    .case-metric-val { font-size: 24px; font-weight: 800; background: var(--accent-blue); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .case-metric-lbl { margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 11px; color: var(--muted); }
+    .case-gallery { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .case-gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); filter: grayscale(100%) contrast(1.14); }
+    .case-nav { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .case-nav-card { padding: 22px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); text-align: left; cursor: pointer; }
+    .footer { padding: 36px 0 48px; }
+    .footer-inner { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a href="/" id="brand-title">MERT / ARCHIVE</a>
-      <nav style="display:flex; gap:20px;">
-        <a href="#work">Projeler</a>
-        <a href="/admin.html">Admin</a>
-      </nav>
-    </header>
+  <div id="preloader" class="preloader">
+    <div class="preloader-brand">MERT.</div>
+    <div class="preloader-meta">Product &amp; Editorial Archive</div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
 
-    <section class="banner">
-      <div class="banner-panels">
-        <div class="panel panel-left" id="panel-left"></div>
-        <div class="panel panel-right" id="panel-right"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand"><span class="brand-dot"></span><span>MERT.</span></a>
+      <nav class="nav-links">
+        <a href="#deneyim">Deneyim</a>
+        <a href="#arsiv">Arşiv</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="clock-pill tabular"><span class="brand-dot"></span><span id="istanbulClock">00:00:00 IST</span></span>
+        <a href="/admin.html" class="btn-pill btn-pill-solid">Admin Panel</a>
       </div>
-      <div class="banner-vignette"></div>
-      <div class="banner-grain"></div>
-      <div class="banner-copy">
-        <div class="eyebrow" id="eyebrow"></div>
-        <h1 id="hero-title"></h1>
-        <p class="lead" id="hero-lead"></p>
+    </div>
+  </header>
+
+  <div class="portfolio-shell">
+    <section id="top" class="hero">
+      <div id="heroBg" class="hero-bg"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-grain"></div>
+      <div class="hero-content">
+        <p id="heroEyebrow" class="hero-eyebrow"></p>
+        <h1 id="heroTitle" class="hero-title">MERT</h1>
+        <p id="heroTagline" class="hero-tagline"></p>
+      </div>
+      <div class="hero-bottom"><span>İSTANBUL, TR</span><a href="#deneyim">Aşağı Kaydır &darr;</a></div>
+    </section>
+
+    <section id="deneyim" class="section">
+      <div class="container">
+        <p class="section-eyebrow tabular">DENEYİM</p>
+        <h2 class="section-title">Kronolojik geçmiş, <span>seçili dönemler.</span></h2>
+        <div id="cvList" class="cv-list"></div>
       </div>
     </section>
 
-    <main id="work">
-      <div class="section-head">
-        <h2>Seçili Projeler</h2>
-        <span class="count" id="item-count">YÜKLENİYOR</span>
+    <section id="arsiv" class="section">
+      <div class="container">
+        <div class="archive-head">
+          <div>
+            <p class="section-eyebrow">SEÇİLİ ÇALIŞMALAR</p>
+            <h2 class="section-title">Arşiv</h2>
+          </div>
+          <div id="filterTabs" class="filter-tabs"></div>
+        </div>
+        <div class="archive-meta">
+          <span id="activeCatLabel">Tümü</span>
+          <span id="projectCount" class="tabular">0 KAYIT</span>
+        </div>
+        <div id="projectsGrid" class="projects-grid"></div>
       </div>
-      <div class="grid" id="items"></div>
-    </main>
+    </section>
 
-    <footer>
-      <span id="footer-left">İSTANBUL</span>
-      <span>D1 + R2</span>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>İSTANBUL, TR &middot; 2026</span>
+        <a href="#top" class="btn-pill">Yukarı Çık &uarr;</a>
+      </div>
     </footer>
   </div>
 
+  <main id="caseView" class="case-view">
+    <div class="container">
+      <div style="margin-bottom:24px;">
+        <button id="backBtn" type="button" class="btn-pill">&larr; Arşive Dön</button>
+      </div>
+      <div class="case-hero"><img id="caseHeroImg" src="" alt="" /></div>
+      <div class="case-header">
+        <div>
+          <p id="caseCategory" class="section-eyebrow"></p>
+          <h1 id="caseTitle" class="case-title"></h1>
+          <p id="caseLead" class="section-sub"></p>
+        </div>
+        <div class="case-meta-strip">
+          <div><div class="cv-meta-label">Yıl</div><div id="caseYear" class="cv-meta-val tabular"></div></div>
+          <div><div class="cv-meta-label">Rol</div><div id="caseRole" class="cv-meta-val"></div></div>
+          <div><div class="cv-meta-label">Lokasyon</div><div id="caseLocation" class="cv-meta-val"></div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-section">
+          <h3>Bağlam &amp; Problem</h3>
+          <p id="caseContext"></p>
+          <h3>Çözüm &amp; Mimari</h3>
+          <p id="caseSolution"></p>
+        </div>
+        <div class="case-section">
+          <h3>Öne Çıkan Çıktılar</h3>
+          <div id="caseMetrics" class="case-metrics"></div>
+          <h3 style="margin-top:24px;">Teslimatlar</h3>
+          <div id="caseDeliverables" class="chip-row"></div>
+        </div>
+      </div>
+      <div id="caseGallery" class="case-gallery"></div>
+      <nav class="case-nav">
+        <button id="prevCaseBtn" type="button" class="case-nav-card"><div class="cv-meta-label">&larr; Önceki</div><strong id="prevCaseTitle"></strong></button>
+        <button id="nextCaseBtn" type="button" class="case-nav-card" style="text-align:right;"><div class="cv-meta-label">Sonraki &rarr;</div><strong id="nextCaseTitle"></strong></button>
+      </nav>
+    </div>
+  </main>
+
   <script>
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const FALLBACK = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
+    let state = { heroTitle: "MERT", heroEyebrow: "", heroTagline: "", bannerUrl: "", grainOpacity: 0.58, projects: [], cvData: [] };
+    let activeCategory = "Tümü";
+    let openCvId = null;
+
+    setTimeout(() => document.getElementById("preloader").classList.add("is-done"), 950);
+
+    function updateClock() {
+      try {
+        document.getElementById("istanbulClock").textContent =
+          new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()) + " IST";
+      } catch {}
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY || 0;
+      document.documentElement.style.setProperty("--hero-parallax", Math.min(120, y * 0.2).toFixed(1) + "px");
+      document.documentElement.style.setProperty("--hero-scale", (1.04 + Math.min(0.08, y * 0.00012)).toFixed(3));
+    }, { passive: true });
+
     async function boot() {
-      const res = await fetch("/api/content");
-      const data = await res.json();
-      const s = data.settings || {};
+      try {
+        const res = await fetch("/api/state");
+        const data = await res.json();
+        if (data && data.state) state = data.state;
+      } catch {}
+      openCvId = state.cvData?.[0]?.id || null;
+      renderAll();
+      syncRoute();
+    }
 
-      document.getElementById("brand-title").textContent = s.brand_title || "MERT / ARCHIVE";
-      document.getElementById("eyebrow").textContent = s.eyebrow || "";
-      document.getElementById("hero-title").textContent = s.hero_title || "";
-      document.getElementById("hero-lead").textContent = s.hero_lead || "";
-      document.getElementById("footer-left").textContent = s.footer_left || "İSTANBUL";
+    function renderAll() {
+      document.getElementById("heroTitle").textContent = state.heroTitle || "MERT";
+      document.getElementById("heroEyebrow").textContent = state.heroEyebrow || "";
+      document.getElementById("heroTagline").textContent = state.heroTagline || "";
+      if (state.bannerUrl) document.getElementById("heroBg").style.backgroundImage = `url("${state.bannerUrl}")`;
+      document.documentElement.style.setProperty("--grain-opacity", String(state.grainOpacity ?? 0.58));
 
-      if (s.left_image_url) {
-        document.getElementById("panel-left").style.backgroundImage = `url("${s.left_image_url}")`;
-      }
-      if (s.right_image_url) {
-        document.getElementById("panel-right").style.backgroundImage = `url("${s.right_image_url}")`;
-      }
+      const cvList = document.getElementById("cvList");
+      cvList.innerHTML = (state.cvData || []).map(item => {
+        const isOpen = openCvId === item.id;
+        const paras = (item.narrative || []).map(p => `<p>${esc(p)}</p>`).join("");
+        const bullets = (item.highlights || []).map(h => `<li>${esc(h)}</li>`).join("");
+        const links = (item.relatedSlugs || []).map(slug => {
+          const p = (state.projects || []).find(x => x.slug === slug);
+          return p ? `<a href="#project/${esc(p.slug)}" class="cv-project-link"><span>${esc(p.title)}</span><span>İncele &rarr;</span></a>` : "";
+        }).join("");
+        return `
+          <div class="cv-item ${isOpen ? "is-open" : ""}">
+            <button type="button" class="cv-trigger" data-cv-id="${esc(item.id)}">
+              <div class="cv-date tabular">${esc(item.date)}</div>
+              <div><h3 class="cv-role">${esc(item.role)}</h3><p class="cv-company">${esc(item.company)}</p></div>
+              <p class="cv-desc">${esc(item.description)}</p>
+              <div class="cv-city-wrap"><span>${esc(item.city)}</span><span class="cv-chevron">&#8964;</span></div>
+            </button>
+            <div class="cv-panel"><div class="cv-panel-inner">
+              <div class="cv-prose-wrap">
+                <div class="cv-prose-body">${paras}${bullets ? `<ul class="cv-highlights">${bullets}</ul>` : ""}</div>
+                <aside>
+                  <div class="cv-meta-grid">
+                    <div><div class="cv-meta-label">Süre</div><div class="cv-meta-val">${esc(item.duration || item.date)}</div></div>
+                    <div><div class="cv-meta-label">Odak</div><div class="cv-meta-val">${esc(item.scope || item.city)}</div></div>
+                  </div>
+                  ${links ? `<div class="cv-meta-label">İlgili Projeler</div>${links}` : ""}
+                </aside>
+              </div>
+            </div></div>
+          </div>`;
+      }).join("");
 
-      document.documentElement.style.setProperty("--grain-opacity", String(s.grain_opacity ?? 0.55));
-      document.documentElement.style.setProperty("--contrast", String(s.contrast_level ?? 1.18));
+      const cats = ["Tümü", ...new Set((state.projects || []).map(p => p.category).filter(Boolean))];
+      document.getElementById("filterTabs").innerHTML = cats.map(c =>
+        `<button type="button" class="filter-tab ${activeCategory === c ? "is-active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
+      ).join("");
 
-      const items = Array.isArray(data.items) ? data.items : [];
-      document.getElementById("item-count").textContent = `${items.length} KAYIT`;
-      const grid = document.getElementById("items");
+      const filtered = activeCategory === "Tümü" ? (state.projects || []) : (state.projects || []).filter(p => p.category === activeCategory);
+      document.getElementById("activeCatLabel").textContent = activeCategory;
+      document.getElementById("projectCount").textContent = `${filtered.length} KAYIT`;
+      document.getElementById("projectsGrid").innerHTML = filtered.map(p => `
+        <button type="button" class="project-card" data-slug="${esc(p.slug)}">
+          <div class="project-thumb-wrap"><img class="project-thumb" src="${esc(p.image || FALLBACK)}" alt="${esc(p.title)}" loading="lazy" /></div>
+          <div class="project-body">
+            <div class="project-meta"><span>${esc(p.category)}</span><span class="tabular">${esc(p.year)}</span></div>
+            <h3 class="project-title">${esc(p.title)}</h3>
+            <p class="project-summary">${esc(p.summary)}</p>
+            <span class="project-cta">Vaka Analizini Aç &rarr;</span>
+          </div>
+        </button>`).join("");
+    }
 
-      if (!items.length) {
-        grid.innerHTML = `<article class="card"><div class="card-body"><h3 class="card-title">Henüz kayıt yok</h3><p class="card-summary">Admin panelinden içerik ekleyebilirsin.</p></div></article>`;
+    function syncRoute() {
+      const h = window.location.hash || "";
+      if (!h.startsWith("#project/")) {
+        document.body.classList.remove("is-project-view");
         return;
       }
-
-      grid.innerHTML = items.map(item => `
-        <article class="card">
-          ${item.image_url ? `<img class="card-img" src="${esc(item.image_url)}" alt="${esc(item.title)}" loading="lazy" />` : ""}
-          <div class="card-body">
-            <h3 class="card-title">${esc(item.title || "")}</h3>
-            <p class="card-summary">${esc(item.summary || "")}</p>
-          </div>
-        </article>
-      `).join("");
+      const slug = decodeURIComponent(h.slice("#project/".length));
+      const idx = (state.projects || []).findIndex(p => p.slug === slug);
+      if (idx === -1) { document.body.classList.remove("is-project-view"); return; }
+      const p = state.projects[idx];
+      const prev = state.projects[(idx - 1 + state.projects.length) % state.projects.length];
+      const next = state.projects[(idx + 1) % state.projects.length];
+      document.body.classList.add("is-project-view");
+      document.getElementById("caseHeroImg").src = p.image || FALLBACK;
+      document.getElementById("caseCategory").textContent = p.category || "";
+      document.getElementById("caseTitle").textContent = p.title || "";
+      document.getElementById("caseLead").textContent = p.summary || "";
+      document.getElementById("caseYear").textContent = p.year || "";
+      document.getElementById("caseRole").textContent = p.role || "";
+      document.getElementById("caseLocation").textContent = p.location || "";
+      document.getElementById("caseContext").textContent = p.context || p.summary || "";
+      document.getElementById("caseSolution").textContent = p.solution || "";
+      document.getElementById("caseMetrics").innerHTML = (p.metrics || []).map(m =>
+        `<div class="case-metric-box"><div class="case-metric-val tabular">${esc(m.value)}</div><div class="case-metric-lbl">${esc(m.label)}</div></div>`
+      ).join("");
+      document.getElementById("caseDeliverables").innerHTML = (p.deliverables || []).map(d => `<span class="chip">${esc(d)}</span>`).join("");
+      document.getElementById("caseGallery").innerHTML = (p.gallery || []).map(src => `<img src="${esc(src)}" loading="lazy" />`).join("");
+      document.getElementById("prevCaseTitle").textContent = prev.title;
+      document.getElementById("nextCaseTitle").textContent = next.title;
+      document.getElementById("prevCaseBtn").onclick = () => { window.location.hash = `#project/${encodeURIComponent(prev.slug)}`; };
+      document.getElementById("nextCaseBtn").onclick = () => { window.location.hash = `#project/${encodeURIComponent(next.slug)}`; };
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function esc(v) {
-      return String(v).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
+    document.getElementById("cvList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cv-id]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-cv-id");
+      openCvId = openCvId === id ? null : id;
+      renderAll();
+    });
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-cat]");
+      if (!tab) return;
+      activeCategory = tab.getAttribute("data-cat");
+      renderAll();
+    });
+    document.getElementById("projectsGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-slug]");
+      if (card) window.location.hash = `#project/${encodeURIComponent(card.getAttribute("data-slug"))}`;
+    });
+    document.getElementById("backBtn").addEventListener("click", () => {
+      history.pushState(null, "", "#arsiv");
+      document.body.classList.remove("is-project-view");
+    });
+    window.addEventListener("hashchange", syncRoute);
 
     boot();
   </script>
