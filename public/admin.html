@@ -2,218 +2,262 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin — Archive Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Studio — MERT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0b0b0c; --panel:#121215; --ink:#f4f3ef; --muted:#9c9a94; --line:rgba(244,243,239,0.16); }
+    :root { --bg:#0a0a0b; --panel:#121215; --ink:#f4f3ef; --muted:#9a9891; --line:rgba(244,243,239,0.14); --accent:linear-gradient(135deg,#38bdf8,#2563eb); }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; padding:28px; }
-    .wrap { max-width:1040px; margin:0 auto; display:grid; gap:24px; }
-    .box { border:1px solid var(--line); background:var(--panel); padding:20px; display:grid; gap:14px; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",sans-serif; padding:28px; }
+    .wrap { max-width:1080px; margin:0 auto; display:grid; gap:20px; }
+    .box { border:1px solid var(--line); background:var(--panel); border-radius:22px; padding:22px; display:grid; gap:14px; }
     .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    label { display:grid; gap:6px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
-    input, textarea { width:100%; background:#0b0b0c; color:var(--ink); border:1px solid var(--line); padding:10px 12px; font:inherit; }
-    textarea { min-height:84px; resize:vertical; }
-    button { background:#f4f3ef; color:#0b0b0c; border:0; padding:10px 16px; font-weight:600; cursor:pointer; }
-    button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+    label { display:grid; gap:6px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; }
+    input, textarea, select { width:100%; background:#0a0a0b; color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; font-size:13.5px; }
+    textarea { min-height:80px; resize:vertical; }
+    button, a.btn { background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; font-size:12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    button.ghost, a.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
     .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-    pre { margin:0; background:#0b0b0c; border:1px solid var(--line); padding:12px; overflow:auto; font-size:12px; }
-    .item { border:1px solid var(--line); padding:12px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
-    .muted { color:var(--muted); font-size:13px; }
+    .item { border:1px solid var(--line); border-radius:16px; padding:12px 14px; display:flex; justify-content:space-between; gap:12px; align-items:center; background:#0a0a0b; }
+    .muted { color:var(--muted); font-size:12.5px; }
     @media (max-width:760px) { .row { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="actions" style="justify-content:space-between;">
-      <strong>ARCHIVE STUDIO / ADMIN</strong>
+      <strong>MERT / ADMIN STUDIO</strong>
       <div class="actions">
-        <a href="/" style="color:#f4f3ef;">Ana Sayfa</a>
-        <button class="ghost" onclick="logout()">Çıkış</button>
+        <a href="/" class="btn ghost">Siteyi Aç</a>
+        <button class="ghost" id="logoutBtn">Çıkış</button>
       </div>
     </div>
 
-    <section class="box" id="login-box">
-      <h2 style="margin:0;">Giriş</h2>
+    <section class="box" id="loginBox">
+      <h2 style="margin:0;">Yönetici Girişi</h2>
       <div class="actions">
         <input id="password" type="password" placeholder="ADMIN_PASSWORD" style="max-width:300px;" />
-        <button onclick="login()">Giriş Yap</button>
+        <button id="loginBtn">Giriş Yap</button>
       </div>
-      <div class="muted" id="login-status"></div>
+      <div class="muted" id="loginStatus"></div>
     </section>
 
-    <div id="studio" style="display:none; gap:24px;" class="wrap">
+    <div id="studio" style="display:none; gap:20px;">
       <section class="box">
-        <h2 style="margin:0;">Banner &amp; Editoryal Ayarlar</h2>
-        <div class="row">
-          <label>Üst Marka Başlığı <input id="brand_title" /></label>
-          <label>Altbilgi Sol <input id="footer_left" /></label>
-        </div>
-        <label>Üst Etiket (Eyebrow) <input id="eyebrow" /></label>
-        <label>Ana Başlık (H1) <input id="hero_title" /></label>
-        <label>Açıklama Metni <textarea id="hero_lead"></textarea></label>
-        <div class="row">
-          <label>Sol Portre URL <input id="left_image_url" /></label>
-          <label>Sağ Portre URL <input id="right_image_url" /></label>
+        <div class="actions" style="justify-content:space-between;">
+          <h2 style="margin:0;">Hero &amp; Görünüm</h2>
+          <button id="saveTopBtn">Tümünü D1'e Kaydet</button>
         </div>
         <div class="row">
-          <label>Film Grain Yoğunluğu (0 - 1) <input id="grain_opacity" type="number" step="0.05" min="0" max="1" /></label>
-          <label>Kontrast (0.7 - 2) <input id="contrast_level" type="number" step="0.02" min="0.7" max="2" /></label>
+          <label>Ana Başlık <input id="heroTitle" /></label>
+          <label>Üst Etiket (Eyebrow) <input id="heroEyebrow" /></label>
+        </div>
+        <label>Alt Başlık (Tagline) <textarea id="heroTagline"></textarea></label>
+        <div class="row">
+          <label>Banner Görsel URL <input id="bannerUrl" /></label>
+          <label>Film Grain (0 - 1) <input id="grainOpacity" type="number" min="0" max="1" step="0.02" /></label>
         </div>
         <div class="actions">
-          <input id="upload-file" type="file" accept="image/*" style="max-width:260px;" />
-          <button class="ghost" onclick="uploadTo('left_image_url')">Sola Yükle</button>
-          <button class="ghost" onclick="uploadTo('right_image_url')">Sağa Yükle</button>
-          <button onclick="saveSettings()">Ayarları Kaydet</button>
-          <span class="muted" id="settings-status"></span>
+          <input id="uploadFile" type="file" accept="image/*" style="max-width:260px;" />
+          <button class="ghost" id="uploadBannerBtn">Görseli R2'ye Yükle &amp; Banner Yap</button>
+          <span class="muted" id="saveStatus"></span>
         </div>
       </section>
 
       <section class="box">
-        <h2 style="margin:0;">AI JSON Patch (Gemini)</h2>
-        <textarea id="ai-prompt" placeholder="Örn: EmkoLed başlığıyla yeni bir proje ekle veya 1 numaralı kartın özetini güncelle."></textarea>
+        <h2 style="margin:0;">AI ile İçerik Güncelle (Gemini)</h2>
+        <textarea id="aiPrompt" placeholder="Örn: EmkoLed P2.5 Kiralama Serisi adıyla LED & Donanım kategorisine yeni bir vaka analizi ekle."></textarea>
         <div class="actions">
-          <button onclick="generatePatch()">JSON Patch Üret</button>
-          <button class="ghost" onclick="applyPatch()">D1'e Uygula</button>
-          <span class="muted" id="ai-status"></span>
+          <button id="aiBtn">Gemini ile Hazırla</button>
+          <span class="muted" id="aiStatus"></span>
         </div>
-        <pre id="patch-preview">{ "ops": [] }</pre>
       </section>
 
       <section class="box">
-        <h2 style="margin:0;">Mevcut Projeler</h2>
-        <div id="items-list" style="display:grid; gap:10px;"></div>
+        <h2 style="margin:0;">CV Dönemi Düzenle</h2>
+        <div class="row">
+          <label>Dönem Seç <select id="cvSelect"></select></label>
+          <label>Rol <input id="cvRole" /></label>
+        </div>
+        <label>Anlatı Paragrafları (her satır yeni paragraf) <textarea id="cvNarrative"></textarea></label>
+        <label>Öne Çıkan Maddeler (her satır yeni madde) <textarea id="cvHighlights"></textarea></label>
+        <div class="actions">
+          <button class="ghost" id="applyCvBtn">CV Değişikliğini Listeye İşle</button>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2 style="margin:0;">Proje Ekle / Düzenle</h2>
+        <div class="row">
+          <label>Başlık <input id="pTitle" /></label>
+          <label>Kategori <input id="pCat" value="LED & Donanım" /></label>
+        </div>
+        <div class="row">
+          <label>Yıl <input id="pYear" value="2026" /></label>
+          <label>Görsel URL <input id="pImg" /></label>
+        </div>
+        <label>Özet <textarea id="pSummary"></textarea></label>
+        <label>Bağlam &amp; Problem <textarea id="pContext"></textarea></label>
+        <label>Çözüm &amp; Mimari <textarea id="pSolution"></textarea></label>
+        <div class="actions">
+          <button id="saveProjBtn">+ Proje Ekle</button>
+          <button class="ghost" id="clearProjBtn">Formu Temizle</button>
+        </div>
+        <div id="projList" style="display:grid; gap:10px;"></div>
       </section>
     </div>
   </div>
 
   <script>
-    let currentPatch = { ops: [] };
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const slugify = (t) => String(t || "proje").toLowerCase().replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "proje";
+    let state = { heroTitle:"MERT", heroEyebrow:"", heroTagline:"", bannerUrl:"", grainOpacity:0.58, projects:[], cvData:[] };
+    let editId = null;
 
-    async function login() {
-      const password = document.getElementById("password").value;
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password })
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        document.getElementById("login-status").textContent = data.error || "Hata";
-        return;
+    async function checkSession() {
+      const r = await fetch("/api/admin/me");
+      if (r.ok) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("studio").style.display = "grid";
+        await loadState();
       }
-      document.getElementById("login-box").style.display = "none";
-      document.getElementById("studio").style.display = "grid";
-      await loadAll();
     }
 
-    async function logout() {
-      await fetch("/api/admin/logout", { method: "POST" });
-      location.reload();
+    async function loadState() {
+      const r = await fetch("/api/state");
+      const d = await r.json();
+      if (d?.state) state = d.state;
+      render();
     }
 
-    async function loadAll() {
-      const res = await fetch("/api/content");
-      const data = await res.json();
-      const s = data.settings || {};
-      for (const k of ["brand_title","footer_left","eyebrow","hero_title","hero_lead","left_image_url","right_image_url","grain_opacity","contrast_level"]) {
-        const el = document.getElementById(k);
-        if (el) el.value = s[k] ?? "";
-      }
-      const list = document.getElementById("items-list");
-      list.innerHTML = (data.items || []).map(it => `
+    function render() {
+      document.getElementById("heroTitle").value = state.heroTitle || "";
+      document.getElementById("heroEyebrow").value = state.heroEyebrow || "";
+      document.getElementById("heroTagline").value = state.heroTagline || "";
+      document.getElementById("bannerUrl").value = state.bannerUrl || "";
+      document.getElementById("grainOpacity").value = state.grainOpacity ?? 0.58;
+
+      const cvSel = document.getElementById("cvSelect");
+      const prev = cvSel.value;
+      cvSel.innerHTML = (state.cvData || []).map(c => `<option value="${esc(c.id)}">${esc(c.date)} — ${esc(c.role)}</option>`).join("");
+      if (prev) cvSel.value = prev;
+      loadCvFields();
+
+      document.getElementById("projList").innerHTML = (state.projects || []).map(p => `
         <div class="item">
-          <div>
-            <strong>#${it.id} — ${esc(it.title)}</strong>
-            <div class="muted">${esc(it.summary || "")}</div>
+          <div><strong>${esc(p.title)}</strong><div class="muted">${esc(p.category)} · ${esc(p.year)}</div></div>
+          <div class="actions">
+            <button class="ghost" onclick="editProj('${esc(p.id)}')">Düzenle</button>
+            <button class="ghost" onclick="delProj('${esc(p.id)}')">Sil</button>
           </div>
-          <button class="ghost" onclick="deleteItem(${it.id})">Sil</button>
-        </div>
-      `).join("") || `<div class="muted">Henüz proje yok.</div>`;
+        </div>`).join("");
     }
 
-    async function uploadTo(targetInputId) {
-      const file = document.getElementById("upload-file").files[0];
+    function loadCvFields() {
+      const c = (state.cvData || []).find(x => x.id === document.getElementById("cvSelect").value) || state.cvData?.[0];
+      if (!c) return;
+      document.getElementById("cvRole").value = c.role || "";
+      document.getElementById("cvNarrative").value = (c.narrative || []).join("\n");
+      document.getElementById("cvHighlights").value = (c.highlights || []).join("\n");
+    }
+
+    window.editProj = (id) => {
+      const p = state.projects.find(x => x.id === id);
+      if (!p) return;
+      editId = id;
+      document.getElementById("pTitle").value = p.title || "";
+      document.getElementById("pCat").value = p.category || "";
+      document.getElementById("pYear").value = p.year || "";
+      document.getElementById("pImg").value = p.image || "";
+      document.getElementById("pSummary").value = p.summary || "";
+      document.getElementById("pContext").value = p.context || "";
+      document.getElementById("pSolution").value = p.solution || "";
+      document.getElementById("saveProjBtn").textContent = "Değişikliği Güncelle";
+    };
+
+    window.delProj = (id) => {
+      state.projects = state.projects.filter(x => x.id !== id);
+      render();
+    };
+
+    async function saveAllToD1() {
+      state.heroTitle = document.getElementById("heroTitle").value;
+      state.heroEyebrow = document.getElementById("heroEyebrow").value;
+      state.heroTagline = document.getElementById("heroTagline").value;
+      state.bannerUrl = document.getElementById("bannerUrl").value;
+      state.grainOpacity = Number(document.getElementById("grainOpacity").value || 0.58);
+      const r = await fetch("/api/admin/state", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(state) });
+      const d = await r.json();
+      document.getElementById("saveStatus").textContent = d.ok ? "D1'e kaydedildi ✓" : (d.error || "Hata");
+    }
+
+    document.getElementById("loginBtn").onclick = async () => {
+      const r = await fetch("/api/admin/login", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ password: document.getElementById("password").value }) });
+      const d = await r.json();
+      if (!d.ok) { document.getElementById("loginStatus").textContent = d.error || "Hata"; return; }
+      checkSession();
+    };
+    document.getElementById("logoutBtn").onclick = async () => { await fetch("/api/admin/logout", { method:"POST" }); location.reload(); };
+    document.getElementById("saveTopBtn").onclick = saveAllToD1;
+    document.getElementById("cvSelect").onchange = loadCvFields;
+    document.getElementById("applyCvBtn").onclick = () => {
+      const c = state.cvData.find(x => x.id === document.getElementById("cvSelect").value);
+      if (!c) return;
+      c.role = document.getElementById("cvRole").value;
+      c.narrative = document.getElementById("cvNarrative").value.split("\n").map(s=>s.trim()).filter(Boolean);
+      c.highlights = document.getElementById("cvHighlights").value.split("\n").map(s=>s.trim()).filter(Boolean);
+      document.getElementById("saveStatus").textContent = "CV güncellendi — D1'e Kaydet'e bas.";
+    };
+    document.getElementById("saveProjBtn").onclick = () => {
+      const item = {
+        id: editId || ("proj-" + Date.now()),
+        slug: slugify(document.getElementById("pTitle").value),
+        title: document.getElementById("pTitle").value.trim(),
+        category: document.getElementById("pCat").value.trim() || "LED & Donanım",
+        year: document.getElementById("pYear").value.trim() || "2026",
+        image: document.getElementById("pImg").value.trim(),
+        summary: document.getElementById("pSummary").value.trim(),
+        context: document.getElementById("pContext").value.trim(),
+        solution: document.getElementById("pSolution").value.trim(),
+        metrics: [{ value: "100%", label: "Tamamlandı" }],
+        deliverables: ["Dokümantasyon"]
+      };
+      if (!item.title) return;
+      if (editId) state.projects = state.projects.map(p => p.id === editId ? { ...p, ...item } : p);
+      else state.projects.unshift(item);
+      editId = null;
+      document.getElementById("saveProjBtn").textContent = "+ Proje Ekle";
+      render();
+      document.getElementById("saveStatus").textContent = "Liste güncellendi — D1'e Kaydet'e bas.";
+    };
+    document.getElementById("clearProjBtn").onclick = () => {
+      editId = null;
+      ["pTitle","pImg","pSummary","pContext","pSolution"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("saveProjBtn").textContent = "+ Proje Ekle";
+    };
+    document.getElementById("uploadBannerBtn").onclick = async () => {
+      const file = document.getElementById("uploadFile").files[0];
       if (!file) return;
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (data.ok && data.url) {
-        document.getElementById(targetInputId).value = data.url;
+      const r = await fetch("/api/admin/upload", { method:"POST", body:fd });
+      const d = await r.json();
+      if (d.ok && d.url) {
+        document.getElementById("bannerUrl").value = d.url;
+        document.getElementById("saveStatus").textContent = "Görsel yüklendi — D1'e Kaydet'e bas.";
       }
-    }
+    };
+    document.getElementById("aiBtn").onclick = async () => {
+      document.getElementById("aiStatus").textContent = "Gemini çalışıyor...";
+      const r = await fetch("/api/admin/ai-state", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ prompt: document.getElementById("aiPrompt").value, currentState: state }) });
+      const d = await r.json();
+      if (!d.ok) { document.getElementById("aiStatus").textContent = d.error || "Hata"; return; }
+      state = d.state;
+      render();
+      document.getElementById("aiStatus").textContent = "Hazır! Kontrol edip D1'e Kaydet'e bas.";
+    };
 
-    async function saveSettings() {
-      const payload = {
-        brand_title: v("brand_title"),
-        footer_left: v("footer_left"),
-        eyebrow: v("eyebrow"),
-        hero_title: v("hero_title"),
-        hero_lead: v("hero_lead"),
-        left_image_url: v("left_image_url"),
-        right_image_url: v("right_image_url"),
-        grain_opacity: Number(v("grain_opacity") || 0.55),
-        contrast_level: Number(v("contrast_level") || 1.18)
-      };
-      const res = await fetch("/api/admin/settings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      document.getElementById("settings-status").textContent = data.ok ? "Kaydedildi." : (data.error || "Hata");
-    }
-
-    async function generatePatch() {
-      const prompt = v("ai-prompt");
-      document.getElementById("ai-status").textContent = "Üretiliyor...";
-      const res = await fetch("/api/admin/ai-patch", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt })
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        document.getElementById("ai-status").textContent = data.error || "Hata";
-        return;
-      }
-      currentPatch = data.patch || { ops: [] };
-      document.getElementById("patch-preview").textContent = JSON.stringify(currentPatch, null, 2);
-      document.getElementById("ai-status").textContent = "Önizleme hazır.";
-    }
-
-    async function applyPatch() {
-      const res = await fetch("/api/admin/apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ops: currentPatch.ops || [] })
-      });
-      const data = await res.json();
-      document.getElementById("ai-status").textContent = data.ok ? "D1 güncellendi." : (data.error || "Hata");
-      await loadAll();
-    }
-
-    async function deleteItem(id) {
-      await fetch("/api/admin/apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ops: [{ action: "delete", id }] })
-      });
-      await loadAll();
-    }
-
-    function v(id) { return document.getElementById(id).value; }
-    function esc(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-
-    // Cookie varsa doğrudan studio'yu açmayı dene
-    fetch("/api/admin/settings").then(r => {
-      if (r.ok) {
-        document.getElementById("login-box").style.display = "none";
-        document.getElementById("studio").style.display = "grid";
-        loadAll();
-      }
-    });
+    checkSession();
   </script>
 </body>
 </html>
