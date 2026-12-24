@@ -5,3 +5,12 @@ compatibility_date = "2026-12-24"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-db"
+database_id = "d9eaf6d1-a490-4dc8-bbbb-3574d33ff919"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "portfolio-media"
