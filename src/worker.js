@@ -2,7 +2,11 @@ const COOKIE_NAME = "portfolio_session";
 
 function parseCookies(header = "") {
   return Object.fromEntries(
-    header.split(";").map(p => p.trim().split("=")).filter(p => p[0]).map(([k, ...v]) => [k, v.join("=")])
+    header
+      .split(";")
+      .map(p => p.trim().split("="))
+      .filter(p => p[0])
+      .map(([k, ...v]) => [k, v.join("=")])
   );
 }
 
@@ -16,7 +20,10 @@ async function signToken(payload, secret) {
     ["sign"]
   );
   const sig = await crypto.subtle.sign("HMAC", key, enc.encode(payload));
-  const b64 = btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const b64 = btoa(String.fromCharCode(...new Uint8Array(sig)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
   return `${payload}.${b64}`;
 }
 
@@ -50,7 +57,9 @@ export default {
       try {
         if (!env.DB) return Response.json({ ok: true, items: [], source: "no-db" });
         const { results } = await env.DB
-          .prepare("SELECT id, title, summary, image_url, sort_order FROM portfolio_items ORDER BY sort_order ASC, id DESC")
+          .prepare(
+            "SELECT id, title, summary, image_url, sort_order FROM portfolio_items ORDER BY sort_order ASC, id DESC"
+          )
           .all();
         return Response.json({ ok: true, items: results ?? [], source: "d1" });
       } catch (err) {
@@ -108,7 +117,7 @@ export default {
       return Response.json({ ok: true, key, url: base ? `${base}/${key}` : key });
     }
 
-    // 4. Prompt -> JSON Patch (Preview)
+    // 4. Prompt -> JSON Patch (Preview) via Gemini
     if (pathname === "/api/admin/ai-patch" && request.method === "POST") {
       const { prompt } = await request.json().catch(() => ({}));
       if (!prompt) return Response.json({ ok: false, error: "Prompt boş olamaz." }, { status: 400 });
@@ -117,62 +126,64 @@ export default {
       }
 
       const { results: currentItems } = await env.DB
-        .prepare("SELECT id, title, summary, image_url, sort_order FROM portfolio_items ORDER BY sort_order ASC, id DESC")
+        .prepare(
+          "SELECT id, title, summary, image_url, sort_order FROM portfolio_items ORDER BY sort_order ASC, id DESC"
+        )
         .all();
 
-      const aiRes = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${env.AI_API_KEY}`
-        },
-        body: JSON.stringify({
-          model: "gpt-4o-mini",
-          response_format: { type: "json_object" },
-          messages: [
-            {
-              role: "system",
-              content:
-                "Sen bir portfolyo içerik asistanısın. Mevcut D1 kayıtları ve kullanıcı prompt'una göre sadece şu JSON formatında yanıt ver: {\"ops\":[{\"action\":\"insert\"|\"update\"|\"delete\",\"id\":number|null,\"title\":string,\"summary\":string,\"image_url\":string,\"sort_order\":number}]}. Türkçe yaz."
-            },
-            {
-              role: "user",
-              content: `Mevcut kayıtlar: ${JSON.stringify(currentItems)}\n\nİstek: ${prompt}`
+      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const systemInstruction =
+        'Sen bir portfolyo içerik asistanısın. Mevcut D1 kayıtları ve kullanıcı prompt\'una göre sadece şu JSON formatında yanıt ver: {"ops":[{"action":"insert"|"update"|"delete","id":number|null,"title":string,"summary":string,"image_url":string,"sort_order":number}]}. Türkçe yaz.';
+
+      const aiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.AI_API_KEY)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  { text: `Mevcut kayıtlar: ${JSON.stringify(currentItems)}\n\nİstek: ${prompt}` }
+                ]
+              }
+            ],
+            generationConfig: {
+              responseMimeType: "application/json"
             }
-          ]
-        })
-      });
+          })
+        }
+      );
 
       const aiData = await aiRes.json();
       if (!aiRes.ok) {
-        return Response.json({ ok: false, error: aiData.error?.message || "AI isteği başarısız." }, { status: 502 });
+        return Response.json(
+          { ok: false, error: aiData.error?.message || "Gemini isteği başarısız." },
+          { status: 502 }
+        );
       }
 
-      const patch = JSON.parse(aiData.choices[0].message.content || '{"ops":[]}');
+      const rawText = aiData.candidates?.[0]?.content?.parts?.[0]?.text || '{"ops":[]}';
+      let patch;
+      try {
+        patch = JSON.parse(rawText);
+      } catch {
+        return Response.json(
+          { ok: false, error: "Model geçerli JSON döndürmedi.", raw: rawText },
+          { status: 502 }
+        );
+      }
+
       return Response.json({ ok: true, patch });
     }
 
     // 5. Apply JSON Patch to D1
     if (pathname === "/api/admin/apply" && request.method === "POST") {
       const { ops } = await request.json().catch(() => ({}));
-      if (!Array.isArray(ops)) return Response.json({ ok: false, error: "Geçersiz ops dizisi." }, { status: 400 });
-
-      for (const op of ops) {
-        if (op.action === "insert") {
-          await env.DB.prepare(
-            "INSERT INTO portfolio_items (title, summary, image_url, sort_order) VALUES (?, ?, ?, ?)"
-          ).bind(op.title || "Yeni Proje", op.summary || "", op.image_url || "", Number(op.sort_order || 0)).run();
-        } else if (op.action === "update" && op.id) {
-          await env.DB.prepare(
-            "UPDATE portfolio_items SET title = ?, summary = ?, image_url = ?, sort_order = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
-          ).bind(op.title || "", op.summary || "", op.image_url || "", Number(op.sort_order || 0), op.id).run();
-        } else if (op.action === "delete" && op.id) {
-          await env.DB.prepare("DELETE FROM portfolio_items WHERE id = ?").bind(op.id).run();
-        }
+      if (!Array.isArray(ops)) {
+        return Response.json({ ok: false, error: "Geçersiz ops dizisi." }, { status: 400 });
       }
-      return Response.json({ ok: true });
-    }
 
-    return env.ASSETS.fetch(request);
-  }
-};
+      for (
