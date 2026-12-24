@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Portfolio</title>
+  <style>
+    body { margin: 0; background: #080808; color: #f5f5f5; font-family: system-ui, sans-serif; padding: 32px; max-width: 820px; }
+    input, textarea, button { font: inherit; border-radius: 8px; border: 1px solid #333; background: #141414; color: #fff; padding: 10px 12px; }
+    button { cursor: pointer; background: #2563eb; border-color: #2563eb; }
+    button.secondary { background: #1f2937; border-color: #374151; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 110px; }
+    pre { background: #111; border: 1px solid #262626; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+    .card { border: 1px solid #262626; border-radius: 12px; padding: 18px; margin-top: 18px; background: #0f0f0f; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Portfolio Admin</h1>
+
+  <div id="loginBox" class="card">
+    <div class="row">
+      <input id="pw" type="password" placeholder="Admin şifresi" />
+      <button onclick="login()">Giriş Yap</button>
+    </div>
+    <p id="loginMsg"></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="card">
+      <h3>1. Görsel Yükle (R2)</h3>
+      <div class="row">
+        <input id="fileInput" type="file" accept="image/*" />
+        <button class="secondary" onclick="uploadImage()">Yükle</button>
+      </div>
+      <p id="uploadResult"></p>
+    </div>
+
+    <div class="card">
+      <h3>2. Prompt ile İçerik Güncelle</h3>
+      <textarea id="promptInput" placeholder="Örn: EmkoLed başlığıyla 120 aktif LED ekran projesi kartı ekle, görsel olarak yukarıdaki URL'yi kullan."></textarea>
+      <div class="row">
+        <button onclick="generatePatch()">JSON Patch Üret</button>
+        <button class="secondary" onclick="applyPatch()">D1'e Uygula</button>
+        <button class="secondary" onclick="logout()">Çıkış</button>
+      </div>
+      <pre id="patchPreview">Henüz patch üretilmedi.</pre>
+    </div>
+  </div>
+
+  <script>
+    let currentPatch = null;
+
+    async function login() {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: document.getElementById("pw").value })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("panel").classList.remove("hidden");
+      } else {
+        document.getElementById("loginMsg").textContent = data.error || "Hata";
+      }
+    }
+
+    async function logout() {
+      await fetch("/api/admin/logout", { method: "POST" });
+      location.reload();
+    }
+
+    async function uploadImage() {
+      const file = document.getElementById("fileInput").files[0];
+      if (!file) return;
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      document.getElementById("uploadResult").textContent = data.ok ? `URL: ${data.url}` : (data.error || "Yükleme hatası");
+    }
+
+    async function generatePatch() {
+      const prompt = document.getElementById("promptInput").value.trim();
+      if (!prompt) return;
+      document.getElementById("patchPreview").textContent = "Üretiliyor...";
+      const res = await fetch("/api/admin/ai-patch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        currentPatch = data.patch;
+        document.getElementById("patchPreview").textContent = JSON.stringify(data.patch, null, 2);
+      } else {
+        document.getElementById("patchPreview").textContent = data.error || "Hata";
+      }
+    }
+
+    async function applyPatch() {
+      if (!currentPatch || !currentPatch.ops) return;
+      const res = await fetch("/api/admin/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ops: currentPatch.ops })
+      });
+      const data = await res.json();
+      document.getElementById("patchPreview").textContent = data.ok
+        ? "Başarıyla D1'e uygulandı! Ana sayfayı yenileyip kontrol edebilirsin."
+        : (data.error || "Uygulama hatası");
+    }
+  </script>
+</body>
+</html>
