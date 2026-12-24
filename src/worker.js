@@ -1,282 +1,173 @@
-const COOKIE_NAME = "portfolio_session";
-
-function parseCookies(header = "") {
-  return Object.fromEntries(
-    header
-      .split(";")
-      .map((p) => p.trim().split("="))
-      .filter((p) => p[0])
-      .map(([k, ...v]) => [k, v.join("=")])
-  );
+// ... existing code ...
+image:
+"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+},
+{
+id: "proj-b2b-ui",
+slug: "b2b-kontrol-paneli-arayuzu",
+title: "B2B Kontrol Paneli Arayüzü",
+category: "UI/UX & Tasarım",
+year: "2024",
+role: "Lead UI/UX Tasarımcısı",
+location: "İstanbul",
+summary:
+"Operatörler için koyu monokrom arayüz, gerçek zamanlı durum izleme ve erişilebilir bileşen mimarisi.",
+context:
+"Kontrol odalarında uzun vardiyalarda çalışan ekiplerin kritik alarmları yoğun tablolarda gözden kaçırması en büyük riskti.",
+solution:
+"Önceliklendirilmiş durum katmanları, klavye odaklı kısayollar ve tek bakışta okunabilen kart hiyerarşisi tasarladım.",
+metrics: [
+{ value: "-54%", label: "Alarm Müdahale Süresi" },
+{ value: "98%", label: "Operatör Benimseme" }
+],
+deliverables: ["Design System", "Operatör Prototipi", "Erişilebilirlik Kılavuzu"],
+gallery: [
+"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+"https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80"
+],
+image:
+"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+},
+{
+id: "proj-editorial",
+slug: "monokrom-lansman-kampanya",
+title: "Monokrom Lansman & Kampanya",
+category: "Pazarlama & Prodüksiyon",
+year: "2024",
+role: "Sanat Yönetmeni",
+location: "İstanbul",
+summary:
+"Siyah-beyaz ürün lansmanı, fuar sahne dili, teknik katalog ve yüksek kontrastlı film prodüksiyonu.",
+context:
+"Donanım odaklı ürünlerin kalabalık fuar alanlarında gürültülü grafikler yerine net bir mühendislik kimliğiyle ayrışması hedeflendi.",
+solution:
+"Monokrom fotoğraf dili, tipografik poster serisi ve canlı demo akışıyla bütüncül bir lansman paketi hazırladım.",
+metrics: [
+{ value: "2.4x", label: "Nitelikli Fuar Talebi" },
+{ value: "14", label: "Lansman Materyali" }
+],
+deliverables: ["Lansman Filmi", "Teknik Katalog", "Stand Yönlendirmesi"],
+gallery: [
+"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+],
+image:
+"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+},
+{
+id: "proj-design-sys",
+slug: "mobil-web-tasarim-sistemi",
+title: "Mobil & Web Tasarım Sistemi",
+category: "UI/UX & Tasarım",
+year: "2023",
+role: "Design Systems Lead",
+location: "İstanbul",
+summary:
+"Plus Jakarta Sans tipografi skalası, 1px ayırıcılar ve oval kart kurallarıyla birleştirilmiş token sistemi.",
+context:
+"Farklı ekiplerin ürettiği ekranlarda tutarsız boşluk ve buton varyantları geliştirme hızını yavaşlatıyordu.",
+solution:
+"Semantic renk/yüzey tokenları ve dokümante edilmiş bileşen kurallarıyla tek kaynak oluşturduk.",
+metrics: [
+{ value: "36", label: "Yeniden Kullanılabilir Bileşen" },
+{ value: "-38%", label: "UI Teslim Süresi" }
+],
+deliverables: ["Token Seti", "Bileşen Kütüphanesi", "Handoff Rehberi"],
+gallery: [
+"https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+],
+image:
+"https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80"
+},
+{
+id: "proj-brand-id",
+slug: "marka-kimligi-editoryal-sistem",
+title: "Marka Kimliği & Editoryal Sistem",
+category: "Pazarlama & Prodüksiyon",
+year: "2022",
+role: "Marka & İçerik Yöneticisi",
+location: "İstanbul",
+summary:
+"Kurumsal sunum şablonları, ambalaj kılavuzları ve saha kurulum dokümantasyon seti.",
+context:
+"Teklif, sunum ve kurulum belgelerinin dağınık formatları kurumsal algıyı zayıflatıyordu.",
+solution:
+"Modüler ızgara ve standart tipografi şablonlarıyla tüm dış iletişimi hizaladım.",
+metrics: [
+{ value: "100%", label: "Belge Standardizasyonu" },
+{ value: "3x", label: "Teklif Hazırlama Hızı" }
+],
+deliverables: ["Kimlik Rehberi", "Sunum Seti", "Ambalaj Şablonu"],
+gallery: [
+"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+],
+image:
+"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
 }
-
-async function signToken(payload, secret) {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    enc.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(payload));
-  const b64 = btoa(String.fromCharCode(...new Uint8Array(sig)))
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "");
-  return `${payload}.${b64}`;
+],
+cvData: [
+{
+id: "cv-1",
+date: "2024 – GÜNÜMÜZ",
+role: "Ürün & Proje Yöneticisi",
+company: "LED Ekran & Donanım Teknolojileri",
+description:
+"Endüstriyel LED ekran üretim süreçleri, kontrol elektroniği standardizasyonu ve saha teslimat mimarisi.",
+city: "İSTANBUL",
+duration: "2+ Yıl",
+scope: "NPI, QA, Video Pipeline",
+narrative: [
+"Üretim hattı ile saha mühendisliği arasındaki geri bildirim döngüsünü kısaltarak kabin teslimat kalitesini standartlaştırdım. Özellikle çoklu kabin projelerinde renk tutarlılığı ve devreye alma sürelerini ölçülebilir KPI'lara bağladım.",
+"Tedarikçi denetimlerinden son kullanıcı eğitimine kadar tüm aşamalarda tek bir teknik dokümantasyon dili oturttum."
+],
+highlights: [
+"48 saatlik burn-in ve kabul protokolünü zorunlu hat standardına dönüştürdüm.",
+"NovaStar alıcı kart ve kalibrasyon profilleri için tekrarlanabilir şablonlar oluşturdum."
+],
+relatedSlugs: ["led-uretim-hatti-yonetimi", "novastar-kontrol-video-pipeline"]
+},
+{
+id: "cv-2",
+date: "2022 – 2024",
+role: "Pazarlama Yöneticisi & Sanat Yönetmeni",
+company: "B2B Teknoloji & Endüstriyel Ürünler",
+description:
+"Ürün konumlandırma, monokrom görsel dil, lansman prodüksiyonları ve fuar deneyimi yönetimi.",
+city: "İSTANBUL",
+duration: "2 Yıl",
+scope: "Kimlik, Lansman, Fuar",
+narrative: [
+"Teknik karmaşıklığı yüksek donanım ürünlerini sade, editoryal bir anlatıyla konumlandırdım. Fuar standlarından dijital kataloglara kadar tüm temas noktalarında yüksek kontrastlı monokrom çizgiyi korudum.",
+"Satış ve mühendislik ekiplerinin ortaklaşa kullanabildiği modüler lansman kitleri ürettim."
+],
+highlights: [
+"Uluslararası fuarlarda demo akışı ve görsel kimlik bütünlüğünü yönettim.",
+"Katalog, sunum ve ürün föylerini tek tip tipografik sisteme taşıdım."
+],
+relatedSlugs: ["monokrom-lansman-kampanya", "marka-kimligi-editoryal-sistem"]
+},
+{
+id: "cv-3",
+date: "2020 – 2022",
+role: "UI/UX Tasarımcısı",
+company: "Dijital Ürün & Arayüz Stüdyoları",
+description:
+"Web ve donanım kontrol panelleri için tasarım sistemleri, etkileşim akışları ve prototipleme.",
+city: "İSTANBUL",
+duration: "2 Yıl",
+scope: "Design System, UX, Web",
+narrative: [
+"Operatör odaklı kontrol panelleri ve kurumsal web ürünleri için ölçeklenebilir arayüz mimarileri kurguladım. Karmaşık durum verilerini sade bileşenlerle anlaşılır hale getirdim.",
+"Tasarım ve geliştirme ekipleri arasında token tabanlı bir handoff akışı yerleşikleştirdim."
+],
+highlights: [
+"Koyu tema kontrol panelinde kritik uyarı görünürlüğünü artırdım.",
+"Mobil ve masaüstü için ortak bileşen kütüphanesi oluşturdum."
+],
+relatedSlugs: ["b2b-kontrol-paneli-arayuzu", "mobil-web-tasarim-sistemi"]
 }
-
-async function verifySession(request, env) {
-  if (!env.SESSION_SECRET) return false;
-  const cookies = parseCookies(request.headers.get("Cookie") || "");
-  const token = cookies[COOKIE_NAME];
-  if (!token || !token.includes(".")) return false;
-  const [payload] = token.split(".");
-  const expected = await signToken(payload, env.SESSION_SECRET);
-  return token === expected;
-}
-
-const DEFAULT_SETTINGS = {
-  brand_title: "MERT / ARCHIVE",
-  eyebrow: "Product & Project Management · Visual Direction",
-  hero_title: "Sade, keskin ve kalıcı iz bırakan işler.",
-  hero_lead: "Donanım odaklı LED ekran üretim süreçleri, kontrol sistemleri ve editoryal arayüzler arasında kurulan seçili arşiv.",
-  left_image_url: "/media/portfolio/1798149957566-5499d332.png",
-  right_image_url: "/media/portfolio/1798149957566-5499d332.png",
-  grain_opacity: 0.55,
-  contrast_level: 1.18,
-  footer_left: "İSTANBUL"
+]
 };
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const { pathname } = url;
-
-    if (pathname === "/api/health") {
-      return Response.json({
-        ok: true,
-        hasDB: Boolean(env.DB),
-        hasMEDIA: Boolean(env.MEDIA),
-        hasAuth: Boolean(env.ADMIN_PASSWORD && env.SESSION_SECRET),
-        hasAI: Boolean(env.AI_API_KEY)
-      });
-    }
-
-    if (pathname === "/api/content" && request.method === "GET") {
-      try {
-        if (!env.DB) {
-          return Response.json({ ok: true, items: [], settings: DEFAULT_SETTINGS, source: "no-db" });
-        }
-        const { results: items } = await env.DB
-          .prepare(
-            "SELECT id, title, summary, image_url, sort_order FROM portfolio_items ORDER BY sort_order ASC, id DESC"
-          )
-          .all();
-
-        let settings = DEFAULT_SETTINGS;
-        try {
-          const row = await env.DB.prepare("SELECT * FROM site_settings WHERE id = 1").first();
-          if (row) settings = { ...DEFAULT_SETTINGS, ...row };
-        } catch {
-          // site_settings henüz oluşturulmadıysa varsayılanlarla devam et
-        }
-
-        return Response.json({ ok: true, items: items ?? [], settings, source: "d1" });
-      } catch (err) {
-        return Response.json({ ok: true, items: [], settings: DEFAULT_SETTINGS, source: "fallback", error: String(err) });
-      }
-    }
-
-    if (pathname.startsWith("/media/") && request.method === "GET") {
-      if (!env.MEDIA) return new Response("Not found", { status: 404 });
-      const key = decodeURIComponent(pathname.slice("/media/".length));
-      if (!key || key.includes("..")) return new Response("Bad request", { status: 400 });
-      const obj = await env.MEDIA.get(key);
-      if (!obj) return new Response("Not found", { status: 404 });
-      const headers = new Headers();
-      headers.set("Content-Type", obj.httpMetadata?.contentType || "application/octet-stream");
-      headers.set("Cache-Control", "public, max-age=86400");
-      return new Response(obj.body, { headers });
-    }
-
-    if (pathname === "/api/admin/login" && request.method === "POST") {
-      const { password } = await request.json().catch(() => ({}));
-      if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
-        return Response.json({ ok: false, error: "Sunucu değişkenleri eksik." }, { status: 500 });
-      }
-      if (password !== env.ADMIN_PASSWORD) {
-        return Response.json({ ok: false, error: "Şifre hatalı." }, { status: 401 });
-      }
-      const token = await signToken(`admin:${Date.now()}`, env.SESSION_SECRET);
-      return new Response(JSON.stringify({ ok: true }), {
-        headers: {
-          "Content-Type": "application/json",
-          "Set-Cookie": `${COOKIE_NAME}=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=604800`
-        }
-      });
-    }
-
-    if (pathname === "/api/admin/logout" && request.method === "POST") {
-      return new Response(JSON.stringify({ ok: true }), {
-        headers: {
-          "Content-Type": "application/json",
-          "Set-Cookie": `${COOKIE_NAME}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0`
-        }
-      });
-    }
-
-    if (pathname.startsWith("/api/admin/")) {
-      const isAuthed = await verifySession(request, env);
-      if (!isAuthed) return Response.json({ ok: false, error: "Yetkisiz." }, { status: 401 });
-    }
-
-    if (pathname === "/api/admin/settings" && request.method === "GET") {
-      const row = await env.DB.prepare("SELECT * FROM site_settings WHERE id = 1").first().catch(() => null);
-      return Response.json({ ok: true, settings: { ...DEFAULT_SETTINGS, ...(row || {}) } });
-    }
-
-    if (pathname === "/api/admin/settings" && request.method === "POST") {
-      const body = await request.json().catch(() => ({}));
-      const s = { ...DEFAULT_SETTINGS, ...body };
-      await env.DB.prepare(`
-        INSERT INTO site_settings (
-          id, brand_title, eyebrow, hero_title, hero_lead,
-          left_image_url, right_image_url, grain_opacity, contrast_level, footer_left, updated_at
-        ) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-        ON CONFLICT(id) DO UPDATE SET
-          brand_title = excluded.brand_title,
-          eyebrow = excluded.eyebrow,
-          hero_title = excluded.hero_title,
-          hero_lead = excluded.hero_lead,
-          left_image_url = excluded.left_image_url,
-          right_image_url = excluded.right_image_url,
-          grain_opacity = excluded.grain_opacity,
-          contrast_level = excluded.contrast_level,
-          footer_left = excluded.footer_left,
-          updated_at = CURRENT_TIMESTAMP
-      `).bind(
-        s.brand_title,
-        s.eyebrow,
-        s.hero_title,
-        s.hero_lead,
-        s.left_image_url,
-        s.right_image_url,
-        Number(s.grain_opacity ?? 0.55),
-        Number(s.contrast_level ?? 1.18),
-        s.footer_left
-      ).run();
-      return Response.json({ ok: true, settings: s });
-    }
-
-    if (pathname === "/api/admin/upload" && request.method === "POST") {
-      if (!env.MEDIA) return Response.json({ ok: false, error: "R2 binding eksik." }, { status: 500 });
-      const form = await request.formData();
-      const file = form.get("file");
-      if (!file || typeof file === "string") {
-        return Response.json({ ok: false, error: "Dosya bulunamadı." }, { status: 400 });
-      }
-      const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const key = `portfolio/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-      await env.MEDIA.put(key, file.stream(), {
-        httpMetadata: { contentType: file.type || "application/octet-stream" }
-      });
-      const base = (env.PUBLIC_MEDIA_BASE_URL || "").replace(/\/$/, "");
-      return Response.json({
-        ok: true,
-        key,
-        url: base ? `${base}/${key}` : `/media/${key}`
-      });
-    }
-
-    if (pathname === "/api/admin/ai-patch" && request.method === "POST") {
-      const { prompt } = await request.json().catch(() => ({}));
-      if (!prompt) return Response.json({ ok: false, error: "Prompt boş olamaz." }, { status: 400 });
-      if (!env.AI_API_KEY) {
-        return Response.json({ ok: false, error: "AI_API_KEY tanımlı değil." }, { status: 500 });
-      }
-
-      const { results: currentItems } = await env.DB
-        .prepare(
-          "SELECT id, title, summary, image_url, sort_order FROM portfolio_items ORDER BY sort_order ASC, id DESC"
-        )
-        .all();
-
-      const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-      const systemInstruction =
-        'Sen bir portfolyo içerik asistanısın. Mevcut D1 kayıtları ve kullanıcı prompt\'una göre sadece şu JSON formatında yanıt ver: {"ops":[{"action":"insert"|"update"|"delete","id":number|null,"title":string,"summary":string,"image_url":string,"sort_order":number}]}. Türkçe yaz.';
-
-      const aiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.AI_API_KEY)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: [
-              {
-                role: "user",
-                parts: [
-                  { text: `Mevcut kayıtlar: ${JSON.stringify(currentItems)}\n\nİstek: ${prompt}` }
-                ]
-              }
-            ],
-            generationConfig: {
-              responseMimeType: "application/json"
-            }
-          })
-        }
-      );
-
-      const aiData = await aiRes.json();
-      if (!aiRes.ok) {
-        return Response.json(
-          { ok: false, error: aiData.error?.message || "Gemini isteği başarısız." },
-          { status: 502 }
-        );
-      }
-
-      const rawText = aiData.candidates?.[0]?.content?.parts?.[0]?.text || '{"ops":[]}';
-      let patch;
-      try {
-        patch = JSON.parse(rawText);
-      } catch {
-        return Response.json(
-          { ok: false, error: "Model geçerli JSON döndürmedi.", raw: rawText },
-          { status: 502 }
-        );
-      }
-
-      return Response.json({ ok: true, patch });
-    }
-
-    if (pathname === "/api/admin/apply" && request.method === "POST") {
-      const { ops } = await request.json().catch(() => ({}));
-      if (!Array.isArray(ops)) {
-        return Response.json({ ok: false, error: "Geçersiz ops dizisi." }, { status: 400 });
-      }
-
-      for (const op of ops) {
-        if (op.action === "insert") {
-          await env.DB.prepare(
-            "INSERT INTO portfolio_items (title, summary, image_url, sort_order) VALUES (?, ?, ?, ?)"
-          )
-            .bind(op.title || "Yeni Proje", op.summary || "", op.image_url || "", Number(op.sort_order || 0))
-            .run();
-        } else if (op.action === "update" && op.id) {
-          await env.DB.prepare(
-            "UPDATE portfolio_items SET title = ?, summary = ?, image_url = ?, sort_order = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
-          )
-            .bind(op.title || "", op.summary || "", op.image_url || "", Number(op.sort_order || 0), op.id)
-            .run();
-        } else if (op.action === "delete" && op.id) {
-          await env.DB.prepare("DELETE FROM portfolio_items WHERE id = ?").bind(op.id).run();
-        }
-      }
-      return Response.json({ ok: true });
-    }
-
-    return env.ASSETS.fetch(request);
-  }
-};
+// ... existing code ...
