@@ -4,8 +4,8 @@ function parseCookies(header = "") {
   return Object.fromEntries(
     header
       .split(";")
-      .map(p => p.trim().split("="))
-      .filter(p => p[0])
+      .map((p) => p.trim().split("="))
+      .filter((p) => p[0])
       .map(([k, ...v]) => [k, v.join("=")])
   );
 }
@@ -186,4 +186,26 @@ export default {
         return Response.json({ ok: false, error: "Geçersiz ops dizisi." }, { status: 400 });
       }
 
-      for (
+      for (const op of ops) {
+        if (op.action === "insert") {
+          await env.DB.prepare(
+            "INSERT INTO portfolio_items (title, summary, image_url, sort_order) VALUES (?, ?, ?, ?)"
+          )
+            .bind(op.title || "Yeni Proje", op.summary || "", op.image_url || "", Number(op.sort_order || 0))
+            .run();
+        } else if (op.action === "update" && op.id) {
+          await env.DB.prepare(
+            "UPDATE portfolio_items SET title = ?, summary = ?, image_url = ?, sort_order = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
+          )
+            .bind(op.title || "", op.summary || "", op.image_url || "", Number(op.sort_order || 0), op.id)
+            .run();
+        } else if (op.action === "delete" && op.id) {
+          await env.DB.prepare("DELETE FROM portfolio_items WHERE id = ?").bind(op.id).run();
+        }
+      }
+      return Response.json({ ok: true });
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
