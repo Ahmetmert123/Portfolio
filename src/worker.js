@@ -67,7 +67,7 @@ export default {
       }
     }
 
-    // R2 Media Serving (so /media/... works even without PUBLIC_MEDIA_BASE_URL)
+    // R2 Media Serving
     if (pathname.startsWith("/media/") && request.method === "GET") {
       if (!env.MEDIA) return new Response("Not found", { status: 404 });
       const key = decodeURIComponent(pathname.slice("/media/".length));
@@ -156,4 +156,73 @@ export default {
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.AI_API_KEY)}`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  { text: `Mevcut kayıtlar: ${JSON.stringify(currentItems)}\n\nİstek: ${prompt}` }
+                ]
+              }
+            ],
+            generationConfig: {
+              responseMimeType: "application/json"
+            }
+          })
+        }
+      );
+
+      const aiData = await aiRes.json();
+      if (!aiRes.ok) {
+        return Response.json(
+          { ok: false, error: aiData.error?.message || "Gemini isteği başarısız." },
+          { status: 502 }
+        );
+      }
+
+      const rawText = aiData.candidates?.[0]?.content?.parts?.[0]?.text || '{"ops":[]}';
+      let patch;
+      try {
+        patch = JSON.parse(rawText);
+      } catch {
+        return Response.json(
+          { ok: false, error: "Model geçerli JSON döndürmedi.", raw: rawText },
+          { status: 502 }
+        );
+      }
+
+      return Response.json({ ok: true, patch });
+    }
+
+    // 5. Apply JSON Patch to D1
+    if (pathname === "/api/admin/apply" && request.method === "POST") {
+      const { ops } = await request.json().catch(() => ({}));
+      if (!Array.isArray(ops)) {
+        return Response.json({ ok: false, error: "Geçersiz ops dizisi." }, { status: 400 });
+      }
+
+      for (const op of ops) {
+        if (op.action === "insert") {
+          await env.DB.prepare(
+            "INSERT INTO portfolio_items (title, summary, image_url, sort_order) VALUES (?, ?, ?, ?)"
+          )
+            .bind(op.title || "Yeni Proje", op.summary || "", op.image_url || "", Number(op.sort_order || 0))
+            .run();
+        } else if (op.action === "update" && op.id) {
+          await env.DB.prepare(
+            "UPDATE portfolio_items SET title = ?, summary = ?, image_url = ?, sort_order = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?"
+          )
+            .bind(op.title || "", op.summary || "", op.image_url || "", Number(op.sort_order || 0), op.id)
+            .run();
+        } else if (op.action === "delete" && op.id) {
+          await env.DB.prepare("DELETE FROM portfolio_items WHERE id = ?").bind(op.id).run();
+        }
+      }
+      return Response.json({ ok: true });
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
