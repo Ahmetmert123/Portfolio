@@ -46,10 +46,10 @@ const DEFAULT_STATE = {
     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
   grainOpacity: 0.58,
   contact: {
-    phone: "",
-    email: "",
-    linkedin: "",
-    behance: ""
+    phone: "+90 538 520 64 97",
+    email: "mertozcan14@gmail.com",
+    linkedin: "https://linkedin.com/in/ahmetmozcan",
+    behance: "https://www.behance.net/ahmetmertzcan"
   },
   pages: [
     {
@@ -172,6 +172,159 @@ const DEFAULT_STATE = {
         "Sosyal Medya & Video Prodüksiyonu: Sosyal medya içerik yönetimi, saha/ürün video çekimleri, motion ve grafik üretimleri."
       ],
       relatedSlugs: []
+    },
+    {
+      id: "cv-4",
+      date: "KASIM 2023 – MART 2024",
+      role: "Marketing Artist",
+      company: "Infotech Academy",
+      description:
+        "Eğitim kurumu bünyesinde kampanya görselleri, motion içerikler ve dijital pazarlama materyallerinin üretim süreçlerinde yer alma.",
+      city: "İSTANBUL",
+      duration: "5 Ay",
+      scope: "After Effects, Premiere Pro, Photoshop, Illustrator, Figma",
+      narrative: [
+        "Infotech Academy bünyesinde dijital kampanya görselleri, hareketli grafik setleri ve eğitim odaklı pazarlama materyallerini ürettim."
+      ],
+      highlights: [
+        "Kampanya Kreatifleri: Dijital reklam ve sosyal medya serilerinin görsel üretimi.",
+        "Motion & Kurgu: Tanıtım ve duyuru videolarının kurgu ve animasyon adımları."
+      ],
+      relatedSlugs: []
+    },
+    {
+      id: "cv-5",
+      date: "ŞUBAT 2022 – AĞUSTOS 2023",
+      role: "Graphic - Motion Designer",
+      company: "Dark İstanbul",
+      description:
+        "Grafik tasarım ve hareketli görüntü prodüksiyonlarını çekimden kurguya uçtan uca kurgulama.",
+      city: "İSTANBUL",
+      duration: "1.5+ Yıl",
+      scope: "After Effects, Premiere Pro, Photoshop, Illustrator, InDesign, Kamera - Gimball",
+      narrative: [
+        "Dark İstanbul bünyesinde saha çekimlerinden kurgu ve motion tasarımına kadar marka anlatılarını uçtan uca kurguladım."
+      ],
+      highlights: [
+        "Saha & Motion Prodüksiyon: Kamera/gimbal çekimlerinin renk, kurgu ve tipografiyle bütünleştirilmesi.",
+        "Baskı & Dijital Teslimat: Kurumsal kimlik, katalog ve kampanya setlerinin hazırlanması."
+      ],
+      relatedSlugs: []
+    },
+    {
+      id: "cv-6",
+      date: "MART 2022 – ARALIK 2022",
+      role: "Grafik Tasarım Birim Sorumlusu",
+      company: "Startfen Yayın Grubu",
+      description:
+        "Grafik tasarım ekibinin günlük iş akışının, teslim kalitesinin ve kurum içi tasarım standartlarının koordinasyonu.",
+      city: "İSTANBUL",
+      duration: "10 Ay",
+      scope: "Art Direction, Ekip Koordinasyonu, Baskı & Dijital Tasarım",
+      narrative: [
+        "Startfen Yayın Grubu bünyesinde tasarım biriminin günlük iş akışını, revizyon döngülerini ve teslim standartlarını yönettim."
+      ],
+      highlights: [
+        "Birim Koordinasyonu: Ekip içi görev dağılımı ve son okuma/kalite kontrol akışı.",
+        "Tasarım Standartları: Yayıncılık ve kampanya görsellerinde görsel tutarlılık."
+      ],
+      relatedSlugs: []
+    },
+    {
+      id: "cv-7",
+      date: "MART 2019 – ARALIK 2020",
+      role: "Videographer - Sosyal Medya Uzmanı",
+      company: "Startfen Yayın Grubu",
+      description:
+        "Video çekimleri, kurgu süreçleri ve sosyal medya kanal yönetiminin yürütülmesi.",
+      city: "İSTANBUL",
+      duration: "1.5+ Yıl",
+      scope: "Kamera - Gimball, Premiere Pro, After Effects, Sosyal Medya",
+      narrative: [
+        "Startfen Yayın Grubu için video serileri çekip kurguladım ve sosyal medya kanallarının yayın akışını yönettim."
+      ],
+      highlights: [
+        "Video Prodüksiyon: Çekim planlaması, gimbal kullanımı ve post-prodüksiyon.",
+        "Kanal Yönetimi: Düzenli yayın takvimi ve kitle etkileşimi takibi."
+      ],
+      relatedSlugs: []
+    },
+    {
+      id: "cv-8",
+      date: "HAZİRAN 2020 – NİSAN 2021",
+      role: "Sosyal Medya Uzmanı",
+      company: "Startfen Yayın Grubu (Startfen Yayıncılık)",
+      description:
+        "Yayıncılık hattında editoryal takvim, kampanya kreatifleri ve topluluk etkileşiminin yönetimi.",
+      city: "İSTANBUL",
+      duration: "11 Ay",
+      scope: "İçerik Planlama, Dijital Pazarlama, Photoshop",
+      narrative: [
+        "Startfen Yayıncılık bünyesinde kitap/yayın lansmanları için kampanya kreatifleri ve editoryal içerik planlaması yürüttüm."
+      ],
+      highlights: [
+        "Editoryal Planlama: Dönemsel kampanya ve lansman takvimlerinin oluşturulması.",
+        "Görsel Üretim: Sosyal medya kampanya kartları ve duyuru setleri."
+      ],
+      relatedSlugs: []
+    },
+    {
+      id: "cv-9",
+      date: "MART 2017 – NİSAN 2022",
+      role: "Part Time Satış Temsilcisi",
+      company: "Latife Türk Kahvesi",
+      description:
+        "Yoğun tempoda müşteri iletişimi, ürün sunumu ve saha/mağaza operasyonlarında sorumluluk.",
+      city: "MUĞLA",
+      duration: "5 Yıl",
+      scope: "Müşteri İlişkileri, Mağaza Operasyonu, Saha Deneyimi",
+      narrative: [
+        "Latife Türk Kahvesi bünyesinde misafir deneyimi, ürün sunumu ve günlük mağaza operasyonlarında görev aldım."
+      ],
+      highlights: [
+        "Saha Operasyonu: Yoğun dönemlerde servis akışı ve stok düzeni.",
+        "İletişim: Doğrudan müşteri geri bildirimi ve memnuniyet yönetimi."
+      ],
+      relatedSlugs: []
+    },
+    {
+      id: "cv-10",
+      date: "EYLÜL 2016 – KASIM 2020",
+      role: "Part Time Satış Temsilcisi",
+      company: "H&M",
+      description:
+        "Global perakende standartlarında reyon düzeni, stok akışı ve ekip içi koordinasyon.",
+      city: "İSTANBUL",
+      duration: "4+ Yıl",
+      scope: "Görsel Düzen, Ekip Çalışması, Perakende",
+      narrative: [
+        "H&M mağaza operasyonlarında görsel merchandising, reyon yenileme ve ekip koordinasyonunda yer aldım."
+      ],
+      highlights: [
+        "Görsel Merchandising: Kampanya dönemlerinde reyon ve vitrin standartlarının uygulanması.",
+        "Ekip Disiplini: Vardiyalı operasyonlarda hızlı ve tutarlı teslimat."
+      ],
+      relatedSlugs: []
+    }
+  ],
+  education: [
+    {
+      period: "EYLÜL 2016 – KASIM 2020",
+      institution: "Yeni Yüzyıl Üniversitesi",
+      city: "İSTANBUL",
+      degree: "Radyo, Televizyon ve Sinema (Tam Burslu)"
+    }
+  ],
+  references: [
+    {
+      name: "Önder Doruk",
+      company: "Startfen Yayın Grubu, İstanbul",
+      phone: "0 505 212 78 84"
+    },
+    {
+      name: "Murat Karataş",
+      company: "H&M, İstanbul",
+      phone: "0 545 422 14 02"
     }
   ]
 };
@@ -204,7 +357,18 @@ export default {
         const row = await env.DB.prepare("SELECT json_data FROM portfolio_state WHERE id = 1").first();
         if (row && row.json_data) {
           const parsed = JSON.parse(row.json_data);
-          return Response.json({ ok: true, state: { ...DEFAULT_STATE, ...parsed }, source: "d1" });
+          return Response.json({
+            ok: true,
+            state: {
+              ...DEFAULT_STATE,
+              ...parsed,
+              contact: { ...DEFAULT_STATE.contact, ...(parsed.contact || {}) },
+              cvData: Array.isArray(parsed.cvData) && parsed.cvData.length ? parsed.cvData : DEFAULT_STATE.cvData,
+              education: Array.isArray(parsed.education) && parsed.education.length ? parsed.education : DEFAULT_STATE.education,
+              references: Array.isArray(parsed.references) && parsed.references.length ? parsed.references : DEFAULT_STATE.references
+            },
+            source: "d1"
+          });
         }
         return Response.json({ ok: true, state: DEFAULT_STATE, source: "default" });
       } catch (err) {
@@ -301,7 +465,7 @@ export default {
       }
       const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
       const sys =
-        "Sen bir portfolyo CMS asistanısın. Sana verilen mevcut JSON state'i kullanıcının Türkçe talimatına göre güncelle ve SADECE geçerli, tam JSON state nesnesini döndür (projects, cvData, pages, contact alanlarını koru).";
+        "Sen bir portfolyo CMS asistanısın. Sana verilen mevcut JSON state'i kullanıcının Türkçe talimatına göre güncelle ve SADECE geçerli, tam JSON state nesnesini döndür (projects, cvData, education, references, pages, contact alanlarını koru).";
       const aiRes = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.AI_API_KEY)}`,
         {
@@ -340,3 +504,6 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
+```[cite: 1]
+
+D1'de önceden kayıtlı `portfolio_state` (`id = 1`) varsa yeni `cvData`, `education`, `references` ve `contact` alanlarının görünmesi için admin panelinden bir kez **Kaydet** yapman (veya o satırı sıfırlaman) yeterli.
