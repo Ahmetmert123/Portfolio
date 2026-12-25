@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MERT — Ürün &amp; Proje Yöneticisi</title>
+  <title>Ahmet Mert Özcan — Ürün &amp; Proje Yöneticisi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -35,7 +35,7 @@
 
     .preloader { position: fixed; inset: 0; z-index: 100; background: #050506; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: transform 0.9s var(--ease-out); }
     .preloader.is-done { transform: translateY(-100%); pointer-events: none; }
-    .preloader-brand { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.04em; }
+    .preloader-brand { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.04em; text-align: center; padding: 0 20px; }
     .preloader-meta { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
     .preloader-bar { width: 140px; height: 1px; background: rgba(244,243,239,0.16); overflow: hidden; }
     .preloader-bar-fill { width: 100%; height: 100%; background: var(--accent-blue); transform-origin: left; transform: scaleX(0); animation: bar 0.9s var(--ease-out) forwards; }
@@ -47,10 +47,17 @@
     .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent-blue); box-shadow: 0 0 12px var(--accent-blue-glow); }
     .nav-links { display: none; gap: 24px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     .nav-links a:hover, .nav-links a.is-active { color: var(--ink); }
-    .clock-pill { display: none; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(17,17,19,0.72);
+      color: var(--muted); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .icon-btn:hover { color: #fff; border-color: rgba(56,189,248,0.55); background: rgba(37,99,235,0.16); transform: translateY(-1px); }
     .btn-pill { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
     .btn-pill:hover { border-color: var(--line-strong); background: rgba(244,243,239,0.06); }
-    @media (min-width: 768px) { .nav-links { display: flex; } .clock-pill { display: inline-flex; } }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
 
     .hero { position: relative; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line); padding: 96px 24px 64px; }
     .hero-bg { position: absolute; inset: 0; background: #121214 center 26% / cover no-repeat; filter: grayscale(100%) contrast(1.22) brightness(0.72); transform: translate3d(0, var(--hero-parallax), 0) scale(var(--hero-scale)); }
@@ -58,7 +65,7 @@
     .hero-grain { position: absolute; inset: 0; pointer-events: none; opacity: var(--grain-opacity); background-image: radial-gradient(rgba(244,243,239,0.34) 0.75px, transparent 0.75px), radial-gradient(rgba(244,243,239,0.2) 1px, transparent 1px); background-size: 3px 3px, 5px 5px; mask-image: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 55%, #000 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.52) 55%, #000 100%); }
     .hero-content { position: relative; z-index: 2; max-width: 960px; text-align: center; }
     .hero-eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-    .hero-title { margin: 0; font-size: clamp(4.2rem, 15vw, 11rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; }
+    .hero-title { margin: 0; font-size: clamp(2.8rem, 8.5vw, 6.4rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
     .hero-tagline { margin: 24px auto 0; max-width: 58ch; font-size: clamp(0.95rem, 1.8vw, 1.2rem); color: rgba(244,243,239,0.82); }
     .hero-bottom { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 2; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 
@@ -82,16 +89,25 @@
     .cv-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s var(--ease-out); }
     .cv-item.is-open .cv-panel { grid-template-rows: 1fr; }
     .cv-panel-inner { overflow: hidden; }
-    .cv-prose-wrap { margin: 0 8px 28px; padding: 28px 30px; border-radius: 22px; background: #141418; border: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 24px; }
-    @media (min-width: 860px) { .cv-prose-wrap { grid-template-columns: 1.55fr 0.9fr; gap: 36px; } }
-    .cv-prose-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.75; color: rgba(244,243,239,0.88); }
-    .cv-highlights { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
-    .cv-highlights li { position: relative; padding-left: 20px; font-size: 14px; color: var(--muted); }
-    .cv-highlights li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 999px; background: var(--accent-blue); }
-    .cv-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
-    .cv-meta-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .cv-prose-wrap { padding: 8px 8px 36px; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 860px) {
+      .cv-prose-wrap { grid-template-columns: 280px 1fr; gap: 36px; }
+      .cv-aside { order: 1; grid-column: 1; }
+      .cv-prose-body { order: 2; grid-column: 2; }
+    }
+    .cv-aside { display: flex; flex-direction: column; gap: 14px; }
+    .cv-info-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .cv-meta-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
     .cv-meta-val { font-size: 13.5px; font-weight: 600; }
-    .cv-project-link { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: #0b0b0d; font-size: 13px; margin-top: 8px; }
+    .cv-skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cv-skill-chip { font-size: 11px; color: rgba(244,243,239,0.88); background: rgba(244,243,239,0.05); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+    .cv-project-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); background: #0d0d10; font-size: 12.5px; font-weight: 600; transition: 0.2s; }
+    .cv-project-card:hover { border-color: rgba(56,189,248,0.65); background: rgba(37,99,235,0.08); transform: translateX(2px); }
+    .cv-project-card small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .cv-prose-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.78; color: rgba(244,243,239,0.86); }
+    .cv-highlights { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+    .cv-highlights li { position: relative; padding-left: 18px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .cv-highlights li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 999px; background: var(--accent-blue); }
 
     .archive-head { display: flex; flex-direction: column; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
     @media (min-width: 900px) { .archive-head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
@@ -105,7 +121,8 @@
     .project-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; cursor: pointer; transition: 0.3s var(--ease-out); }
     .project-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
     .project-thumb-wrap { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--line); background: #17171a; }
-    .project-thumb { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.18); }
+    .project-thumb { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.18); transition: transform 0.55s var(--ease-out), filter 0.4s ease; }
+    .project-card:hover .project-thumb { transform: scale(1.05); filter: grayscale(0%) contrast(1.04); }
     .project-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .project-meta { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
     .project-title { margin: 0; font-size: 20px; font-weight: 600; }
@@ -118,7 +135,8 @@
     body.is-page-view .page-view { display: block; }
 
     .case-hero { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 21/9; max-height: 520px; background: var(--surface); }
-    .case-hero img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.16); }
+    .case-hero img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.16); transition: filter 0.45s var(--ease-out), transform 0.55s var(--ease-out); }
+    .case-hero:hover img { filter: grayscale(0%) contrast(1.04); transform: scale(1.02); }
     .case-header { margin-top: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); display: grid; gap: 20px; }
     @media (min-width: 860px) { .case-header { grid-template-columns: 1.6fr 1fr; align-items: end; } }
     .case-title { margin: 10px 0 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; }
@@ -135,7 +153,8 @@
     .block-callout { margin: 24px 0; padding: 22px 24px; border-radius: 18px; border: 1px solid rgba(56,189,248,0.3); background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(17,17,19,0.9)); }
     .block-callout strong { display: block; margin-bottom: 6px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #7dd3fc; }
     .block-img-full { margin: 28px 0; }
-    .block-img-full img { width: 100%; border-radius: 20px; border: 1px solid var(--line); filter: grayscale(100%) contrast(1.12); }
+    .block-img-full img { width: 100%; border-radius: 20px; border: 1px solid var(--line); filter: grayscale(100%) contrast(1.12); transition: filter 0.4s ease; }
+    .block-img-full img:hover { filter: grayscale(0%) contrast(1.04); }
     .block-img-full figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); text-align: center; }
     .block-video { margin: 28px 0; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #000; }
     .block-video iframe { width: 100%; height: 100%; border: 0; }
@@ -147,9 +166,11 @@
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 11px; color: var(--muted); }
     .case-gallery { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .case-gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); filter: grayscale(100%) contrast(1.14); }
+    .case-gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); filter: grayscale(100%) contrast(1.14); transition: filter 0.4s ease, transform 0.5s ease; }
+    .case-gallery img:hover { filter: grayscale(0%) contrast(1.04); transform: scale(1.02); }
     .case-nav { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .case-nav-card { padding: 22px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); text-align: left; cursor: pointer; }
+    .custom-html-zone { margin-top: 32px; }
 
     .page-blocks { margin-top: 36px; display: grid; gap: 22px; max-width: 820px; }
     .page-block { padding: 28px 32px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); }
@@ -162,7 +183,7 @@
 </head>
 <body>
   <div id="preloader" class="preloader">
-    <div class="preloader-brand">MERT.</div>
+    <div class="preloader-brand">Ahmet Mert Özcan</div>
     <div class="preloader-meta">Product &amp; Editorial Archive</div>
     <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
   </div>
@@ -174,8 +195,19 @@
         <a href="#deneyim">Deneyim</a>
         <a href="#arsiv">Arşiv</a>
       </nav>
-      <div class="nav-actions">
-        <span class="clock-pill tabular"><span class="brand-dot"></span><span id="istanbulClock">00:00:00 IST</span></span>
+      <div class="nav-actions" id="contactIconBar" aria-label="İletişim Bağlantıları">
+        <a class="icon-btn" id="btnPhone" href="tel:+905000000000" title="Telefon" aria-label="Telefon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a class="icon-btn" id="btnEmail" href="mailto:mert@domain.com" title="E-Posta" aria-label="E-Posta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <a class="icon-btn" id="btnLinkedin" href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="icon-btn" id="btnBehance" href="https://behance.net" target="_blank" rel="noopener" title="Behance" aria-label="Behance">
+          <span style="font-size:11px; font-weight:800; letter-spacing:-0.02em;">Bē</span>
+        </a>
       </div>
     </div>
   </header>
@@ -187,7 +219,7 @@
       <div class="hero-grain"></div>
       <div class="hero-content">
         <p id="heroEyebrow" class="hero-eyebrow"></p>
-        <h1 id="heroTitle" class="hero-title">MERT</h1>
+        <h1 id="heroTitle" class="hero-title">Ahmet Mert Özcan</h1>
         <p id="heroTagline" class="hero-tagline"></p>
       </div>
       <div class="hero-bottom"><span>İSTANBUL, TR</span><a href="#deneyim">Aşağı Kaydır &darr;</a></div>
@@ -235,6 +267,7 @@
       <h1 id="pageTitle" class="case-title"></h1>
       <p id="pageSummary" class="section-sub"></p>
       <div id="pageBlocks" class="page-blocks"></div>
+      <div id="pageCustomHtml" class="custom-html-zone"></div>
     </div>
   </main>
 
@@ -271,6 +304,7 @@
           <div id="caseDeliverables" class="chip-row"></div>
         </div>
       </div>
+      <div id="caseCustomHtml" class="custom-html-zone"></div>
       <div id="caseGallery" class="case-gallery"></div>
       <nav class="case-nav">
         <button id="prevCaseBtn" type="button" class="case-nav-card"><div class="cv-meta-label">&larr; Önceki</div><strong id="prevCaseTitle"></strong></button>
@@ -282,20 +316,21 @@
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const FALLBACK = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
-    let state = { heroTitle: "MERT", heroEyebrow: "", heroTagline: "", bannerUrl: "", grainOpacity: 0.58, pages: [], projects: [], cvData: [] };
+    let state = { heroTitle: "Ahmet Mert Özcan", heroEyebrow: "", heroTagline: "", bannerUrl: "", grainOpacity: 0.58, contact: {}, pages: [], projects: [], cvData: [] };
     let activeCategory = "Tümü";
     let openCvId = null;
 
     setTimeout(() => document.getElementById("preloader").classList.add("is-done"), 900);
 
-    function updateClock() {
-      try {
-        document.getElementById("istanbulClock").textContent =
-          new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()) + " IST";
-      } catch {}
+    function runCustomJs(code) {
+      const old = document.getElementById("dynamic-custom-js");
+      if (old) old.remove();
+      if (!code || !code.trim()) return;
+      const s = document.createElement("script");
+      s.id = "dynamic-custom-js";
+      s.textContent = `(function(){ try { ${code} } catch(e) { console.error("Custom JS:", e); } })();`;
+      document.body.appendChild(s);
     }
-    updateClock();
-    setInterval(updateClock, 1000);
 
     window.addEventListener("scroll", () => {
       const y = window.scrollY || 0;
@@ -321,37 +356,33 @@
         .map(p => `<a href="#page/${esc(p.slug)}">${esc(p.navLabel || p.title)}</a>`)
         .join("");
       nav.innerHTML = `<a href="#deneyim">Deneyim</a><a href="#arsiv">Arşiv</a>${customLinks}`;
+
+      const c = state.contact || {};
+      if (c.phone) document.getElementById("btnPhone").href = "tel:" + c.phone;
+      if (c.email) document.getElementById("btnEmail").href = "mailto:" + c.email;
+      if (c.linkedin) document.getElementById("btnLinkedin").href = c.linkedin;
+      if (c.behance) document.getElementById("btnBehance").href = c.behance;
     }
 
     function renderRichBlocks(blocks) {
       return (blocks || []).map(b => {
         const type = b.type || "text";
-        if (type === "quote") {
-          return `<blockquote class="block-quote">“${esc(b.body || b.text || "")}”${b.author ? `<cite>${esc(b.author)}</cite>` : ""}</blockquote>`;
-        }
-        if (type === "callout") {
-          return `<div class="block-callout"><strong>${esc(b.heading || "Not")}</strong><p style="margin:0;">${esc(b.body || "")}</p></div>`;
-        }
-        if (type === "image") {
-          return `<figure class="block-img-full"><img src="${esc(b.url || "")}" alt="${esc(b.caption || "")}" loading="lazy" />${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
-        }
+        if (type === "quote") return `<blockquote class="block-quote">“${esc(b.body || b.text || "")}”${b.author ? `<cite>${esc(b.author)}</cite>` : ""}</blockquote>`;
+        if (type === "callout") return `<div class="block-callout"><strong>${esc(b.heading || "Not")}</strong><p style="margin:0;">${esc(b.body || "")}</p></div>`;
+        if (type === "image") return `<figure class="block-img-full"><img src="${esc(b.url || "")}" alt="${esc(b.caption || "")}" loading="lazy" />${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
         if (type === "gallery") {
           const urls = String(b.urls || "").split("\n").map(s => s.trim()).filter(Boolean);
           return `<div class="case-gallery" style="margin:24px 0;">${urls.map(u => `<img src="${esc(u)}" loading="lazy" />`).join("")}</div>`;
         }
-        if (type === "video") {
-          return `<div class="block-video"><iframe src="${esc(b.url || "")}" allowfullscreen loading="lazy"></iframe></div>`;
-        }
-        if (type === "button") {
-          return `<div style="margin:20px 0;"><a class="block-cta-btn" href="${esc(b.url || "#")}" target="_blank" rel="noopener">${esc(b.label || "İncele")} &rarr;</a></div>`;
-        }
+        if (type === "video") return `<div class="block-video"><iframe src="${esc(b.url || "")}" allowfullscreen loading="lazy"></iframe></div>`;
+        if (type === "button") return `<div style="margin:20px 0;"><a class="block-cta-btn" href="${esc(b.url || "#")}" target="_blank" rel="noopener">${esc(b.label || "İncele")} &rarr;</a></div>`;
         return `<div class="case-extra-block">${b.heading ? `<h4>${esc(b.heading)}</h4>` : ""}<p>${esc(b.body || "")}</p></div>`;
       }).join("");
     }
 
     function renderAll() {
       renderNav();
-      document.getElementById("heroTitle").textContent = state.heroTitle || "MERT";
+      document.getElementById("heroTitle").textContent = state.heroTitle || "Ahmet Mert Özcan";
       document.getElementById("heroEyebrow").textContent = state.heroEyebrow || "";
       document.getElementById("heroTagline").textContent = state.heroTagline || "";
       if (state.bannerUrl) document.getElementById("heroBg").style.backgroundImage = `url("${state.bannerUrl}")`;
@@ -361,9 +392,11 @@
         const isOpen = openCvId === item.id;
         const paras = (item.narrative || []).map(p => `<p>${esc(p)}</p>`).join("");
         const bullets = (item.highlights || []).map(h => `<li>${esc(h)}</li>`).join("");
+        const skills = String(item.scope || "").split(",").map(s => s.trim()).filter(Boolean);
+        const skillsHtml = skills.map(sk => `<span class="cv-skill-chip">${esc(sk)}</span>`).join("");
         const links = (item.relatedSlugs || []).map(slug => {
           const p = (state.projects || []).find(x => x.slug === slug);
-          return p ? `<a href="#project/${esc(p.slug)}" class="cv-project-link"><span>${esc(p.title)}</span><span>İncele &rarr;</span></a>` : "";
+          return p ? `<a href="#project/${esc(p.slug)}" class="cv-project-card"><div><span>${esc(p.title)}</span><small>${esc(p.category)} · ${esc(p.year)}</small></div><span>&rarr;</span></a>` : "";
         }).join("");
         return `
           <div class="cv-item ${isOpen ? "is-open" : ""}">
@@ -375,14 +408,15 @@
             </button>
             <div class="cv-panel"><div class="cv-panel-inner">
               <div class="cv-prose-wrap">
-                <div class="cv-prose-body">${paras}${bullets ? `<ul class="cv-highlights">${bullets}</ul>` : ""}</div>
-                <aside>
-                  <div class="cv-meta-grid">
-                    <div><div class="cv-meta-label">Süre</div><div class="cv-meta-val">${esc(item.duration || item.date)}</div></div>
-                    <div><div class="cv-meta-label">Odak</div><div class="cv-meta-val">${esc(item.scope || item.city)}</div></div>
+                <aside class="cv-aside">
+                  <div class="cv-info-card">
+                    <div class="cv-meta-label">Süre &amp; Yetenekler</div>
+                    <div class="cv-meta-val">${esc(item.duration || item.date)}</div>
+                    ${skillsHtml ? `<div class="cv-skill-chips">${skillsHtml}</div>` : ""}
                   </div>
-                  ${links ? `<div class="cv-meta-label">İlgili Projeler</div>${links}` : ""}
+                  ${links ? `<div class="cv-info-card"><div class="cv-meta-label">İlgili Projeler</div>${links}</div>` : ""}
                 </aside>
+                <div class="cv-prose-body">${paras}${bullets ? `<ul class="cv-highlights">${bullets}</ul>` : ""}</div>
               </div>
             </div></div>
           </div>`;
@@ -423,6 +457,8 @@
         document.getElementById("pageBlocks").innerHTML = (page.blocks || []).map(b =>
           `<div class="page-block"><h3>${esc(b.heading)}</h3><p>${esc(b.body)}</p></div>`
         ).join("");
+        document.getElementById("pageCustomHtml").innerHTML = page.customHtml || "";
+        runCustomJs(page.customJs || "");
         window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
@@ -445,6 +481,8 @@
         document.getElementById("caseContext").textContent = p.context || p.summary || "";
         document.getElementById("caseSolution").textContent = p.solution || "";
         document.getElementById("caseExtraSections").innerHTML = renderRichBlocks(p.blocks || p.sections || []);
+        document.getElementById("caseCustomHtml").innerHTML = p.customHtml || "";
+        runCustomJs(p.customJs || "");
         document.getElementById("caseMetrics").innerHTML = (p.metrics || []).map(m =>
           `<div class="case-metric-box"><div class="case-metric-val tabular">${esc(m.value)}</div><div class="case-metric-lbl">${esc(m.label)}</div></div>`
         ).join("");
