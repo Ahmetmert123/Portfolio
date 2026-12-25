@@ -3,184 +3,396 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Studio — MERT</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Dashboard — MERT CMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0a0a0b; --panel:#121215; --ink:#f4f3ef; --muted:#9a9891; --line:rgba(244,243,239,0.14); --accent:linear-gradient(135deg,#38bdf8,#2563eb); }
+    :root { --bg:#09090b; --sidebar:#0f0f12; --card:#141418; --ink:#f4f3ef; --muted:#9a9891; --line:rgba(244,243,239,0.12); --accent:linear-gradient(135deg,#38bdf8,#2563eb); }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",sans-serif; padding:28px; }
-    .wrap { max-width:1080px; margin:0 auto; display:grid; gap:20px; }
-    .box { border:1px solid var(--line); background:var(--panel); border-radius:22px; padding:22px; display:grid; gap:14px; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",sans-serif; min-height:100vh; }
+    .login-wrap { min-height:100vh; display:grid; place-items:center; padding:24px; }
+    .login-card { width:100%; max-width:380px; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:28px; display:grid; gap:14px; }
+
+    .app { display:none; grid-template-columns:240px 1fr; min-height:100vh; }
+    .sidebar { background:var(--sidebar); border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:20px; position:sticky; top:0; height:100vh; }
+    .brand { font-weight:800; letter-spacing:0.06em; font-size:14px; padding:0 10px; }
+    .menu { display:grid; gap:6px; }
+    .menu button { text-align:left; background:transparent; color:var(--muted); border:0; border-radius:12px; padding:10px 12px; font:inherit; font-size:13.5px; font-weight:500; cursor:pointer; }
+    .menu button.active, .menu button:hover { background:rgba(244,243,239,0.06); color:var(--ink); }
+    .menu button.active { background:rgba(37,99,235,0.18); color:#fff; }
+    .main { padding:28px 34px; max-width:1040px; width:100%; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; display:grid; gap:14px; margin-bottom:18px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+    .stat { background:#0c0c0f; border:1px solid var(--line); border-radius:16px; padding:16px; }
+    .stat strong { display:block; font-size:28px; font-weight:800; }
+    .stat span { font-size:12px; color:var(--muted); }
     .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    label { display:grid; gap:6px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; }
-    input, textarea, select { width:100%; background:#0a0a0b; color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; font-size:13.5px; }
-    textarea { min-height:80px; resize:vertical; }
-    button, a.btn { background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; font-size:12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
-    button.ghost, a.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+    label { display:grid; gap:6px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; }
+    input, textarea, select { width:100%; background:#0a0a0d; color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; font-size:13.5px; }
+    textarea { min-height:84px; resize:vertical; }
+    .btn { background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; font-size:12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
     .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-    .item { border:1px solid var(--line); border-radius:16px; padding:12px 14px; display:flex; justify-content:space-between; gap:12px; align-items:center; background:#0a0a0b; }
+    .list-item { display:flex; justify-content:space-between; align-items:center; gap:12px; background:#0b0b0e; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
     .muted { color:var(--muted); font-size:12.5px; }
-    @media (max-width:760px) { .row { grid-template-columns:1fr; } }
+    .tab-pane { display:none; }
+    .tab-pane.active { display:block; }
+    @media (max-width:860px) { .app { grid-template-columns:1fr; } .sidebar { position:static; height:auto; } .row { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="actions" style="justify-content:space-between;">
-      <strong>MERT / ADMIN STUDIO</strong>
-      <div class="actions">
-        <a href="/" class="btn ghost">Siteyi Aç</a>
-        <button class="ghost" id="logoutBtn">Çıkış</button>
-      </div>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <strong style="font-size:18px;">MERT / CMS Dashboard</strong>
+      <p class="muted" style="margin:0;">Devam etmek için yönetici şifreni gir.</p>
+      <input id="password" type="password" placeholder="ADMIN_PASSWORD" />
+      <button class="btn" id="loginBtn" style="justify-content:center;">Giriş Yap</button>
+      <div id="loginStatus" class="muted"></div>
     </div>
+  </div>
 
-    <section class="box" id="loginBox">
-      <h2 style="margin:0;">Yönetici Girişi</h2>
-      <div class="actions">
-        <input id="password" type="password" placeholder="ADMIN_PASSWORD" style="max-width:300px;" />
-        <button id="loginBtn">Giriş Yap</button>
+  <div id="appView" class="app">
+    <aside class="sidebar">
+      <div class="brand">MERT / CMS</div>
+      <nav class="menu">
+        <button class="active" data-tab="overview">Genel Bakış</button>
+        <button data-tab="hero">Hero &amp; Görünüm</button>
+        <button data-tab="pages">Menü &amp; Sayfalar</button>
+        <button data-tab="cv">CV &amp; Deneyimler</button>
+        <button data-tab="projects">Vaka Çalışmaları</button>
+        <button data-tab="ai">Gemini AI Asistan</button>
+      </nav>
+      <div style="margin-top:auto; display:grid; gap:8px;">
+        <a href="/" class="btn ghost" style="justify-content:center;">Siteyi Aç</a>
+        <button class="btn ghost" id="logoutBtn" style="justify-content:center;">Çıkış Yap</button>
       </div>
-      <div class="muted" id="loginStatus"></div>
-    </section>
+    </aside>
 
-    <div id="studio" style="display:none; gap:20px;">
-      <section class="box">
-        <div class="actions" style="justify-content:space-between;">
-          <h2 style="margin:0;">Hero &amp; Görünüm</h2>
-          <button id="saveTopBtn">Tümünü D1'e Kaydet</button>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 style="margin:0; font-size:24px;" id="paneTitle">Genel Bakış</h1>
+          <span class="muted" id="saveStatus">D1 senkron hazır.</span>
         </div>
-        <div class="row">
-          <label>Ana Başlık <input id="heroTitle" /></label>
-          <label>Üst Etiket (Eyebrow) <input id="heroEyebrow" /></label>
+        <button class="btn" id="saveAllBtn">Tümünü D1'e Kaydet</button>
+      </div>
+
+      <!-- Genel Bakış -->
+      <section id="tab-overview" class="tab-pane active">
+        <div class="stats">
+          <div class="stat"><strong id="statProjects">0</strong><span>Vaka Çalışması</span></div>
+          <div class="stat"><strong id="statCv">0</strong><span>CV Deneyimi</span></div>
+          <div class="stat"><strong id="statPages">0</strong><span>Özel Sayfa</span></div>
         </div>
-        <label>Alt Başlık (Tagline) <textarea id="heroTagline"></textarea></label>
-        <div class="row">
-          <label>Banner Görsel URL <input id="bannerUrl" /></label>
-          <label>Film Grain (0 - 1) <input id="grainOpacity" type="number" min="0" max="1" step="0.02" /></label>
-        </div>
-        <div class="actions">
-          <input id="uploadFile" type="file" accept="image/*" style="max-width:260px;" />
-          <button class="ghost" id="uploadBannerBtn">Görseli R2'ye Yükle &amp; Banner Yap</button>
-          <span class="muted" id="saveStatus"></span>
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin:0;">Hızlı İpucu</h3>
+          <p class="muted" style="margin:0;">Yaptığın tüm değişiklikler önce tarayıcı belleğinde hazırlanır; sağ üstteki <strong>Tümünü D1'e Kaydet</strong> butonuna bastığında canlı siteye yansır.</p>
         </div>
       </section>
 
-      <section class="box">
-        <h2 style="margin:0;">AI ile İçerik Güncelle (Gemini)</h2>
-        <textarea id="aiPrompt" placeholder="Örn: EmkoLed P2.5 Kiralama Serisi adıyla LED & Donanım kategorisine yeni bir vaka analizi ekle."></textarea>
-        <div class="actions">
-          <button id="aiBtn">Gemini ile Hazırla</button>
-          <span class="muted" id="aiStatus"></span>
+      <!-- Hero & Görünüm -->
+      <section id="tab-hero" class="tab-pane">
+        <div class="card">
+          <div class="row">
+            <label>Ana Başlık <input id="heroTitle" /></label>
+            <label>Üst Etiket <input id="heroEyebrow" /></label>
+          </div>
+          <label>Tagline <textarea id="heroTagline"></textarea></label>
+          <div class="row">
+            <label>Banner URL <input id="bannerUrl" /></label>
+            <label>Film Grain (0 - 1) <input id="grainOpacity" type="number" min="0" max="1" step="0.02" /></label>
+          </div>
+          <div class="actions">
+            <input id="uploadFile" type="file" accept="image/*" style="max-width:260px;" />
+            <button class="btn ghost" id="uploadBannerBtn">R2'ye Yükle &amp; Banner Yap</button>
+          </div>
         </div>
       </section>
 
-      <section class="box">
-        <h2 style="margin:0;">CV Dönemi Düzenle</h2>
-        <div class="row">
-          <label>Dönem Seç <select id="cvSelect"></select></label>
-          <label>Rol <input id="cvRole" /></label>
+      <!-- Menü & Sayfalar -->
+      <section id="tab-pages" class="tab-pane">
+        <div class="card">
+          <h3 style="margin:0;">Yeni Sayfa Ekle / Düzenle</h3>
+          <div class="row">
+            <label>Menü Adı <input id="pgNav" placeholder="Örn: Hakkımda" /></label>
+            <label>Sayfa Başlığı <input id="pgTitle" placeholder="Örn: Hakkımda" /></label>
+          </div>
+          <div class="row">
+            <label>Üst Etiket <input id="pgEyebrow" placeholder="PROFİL & YAKLAŞIM" /></label>
+            <label>Üst Menüde Göster
+              <select id="pgShow">
+                <option value="true">Evet</option>
+                <option value="false">Hayır (Gizli)</option>
+              </select>
+            </label>
+          </div>
+          <label>Kısa Özet <textarea id="pgSummary"></textarea></label>
+          <label>İçerik Blokları (Her paragrafı `Başlık | Metin` formatında satır satır yaz) <textarea id="pgBlocks" style="min-height:120px;"></textarea></label>
+          <div class="actions">
+            <button class="btn" id="savePageBtn">+ Sayfa Kaydet</button>
+            <button class="btn ghost" id="clearPageBtn">Temizle</button>
+          </div>
         </div>
-        <label>Anlatı Paragrafları (her satır yeni paragraf) <textarea id="cvNarrative"></textarea></label>
-        <label>Öne Çıkan Maddeler (her satır yeni madde) <textarea id="cvHighlights"></textarea></label>
-        <div class="actions">
-          <button class="ghost" id="applyCvBtn">CV Değişikliğini Listeye İşle</button>
-        </div>
+        <div class="card" id="pagesList"></div>
       </section>
 
-      <section class="box">
-        <h2 style="margin:0;">Proje Ekle / Düzenle</h2>
-        <div class="row">
-          <label>Başlık <input id="pTitle" /></label>
-          <label>Kategori <input id="pCat" value="LED & Donanım" /></label>
+      <!-- CV & Deneyimler -->
+      <section id="tab-cv" class="tab-pane">
+        <div class="card">
+          <h3 style="margin:0;">Deneyim Ekle / Düzenle</h3>
+          <div class="row">
+            <label>Tarih Aralığı <input id="cvDate" placeholder="2024 – GÜNÜMÜZ" /></label>
+            <label>Şehir <input id="cvCity" value="İSTANBUL" /></label>
+          </div>
+          <div class="row">
+            <label>Rol / Ünvan <input id="cvRole" /></label>
+            <label>Şirket / Alan <input id="cvCompany" /></label>
+          </div>
+          <label>Kısa Açıklama <textarea id="cvDesc"></textarea></label>
+          <label>Detaylı Anlatı (her satır ayrı paragraf) <textarea id="cvNarrative"></textarea></label>
+          <label>Öne Çıkan Maddeler (her satır ayrı madde) <textarea id="cvHighlights"></textarea></label>
+          <div class="actions">
+            <button class="btn" id="saveCvBtn">+ Deneyim Kaydet</button>
+            <button class="btn ghost" id="clearCvBtn">Temizle</button>
+          </div>
         </div>
-        <div class="row">
-          <label>Yıl <input id="pYear" value="2026" /></label>
-          <label>Görsel URL <input id="pImg" /></label>
-        </div>
-        <label>Özet <textarea id="pSummary"></textarea></label>
-        <label>Bağlam &amp; Problem <textarea id="pContext"></textarea></label>
-        <label>Çözüm &amp; Mimari <textarea id="pSolution"></textarea></label>
-        <div class="actions">
-          <button id="saveProjBtn">+ Proje Ekle</button>
-          <button class="ghost" id="clearProjBtn">Formu Temizle</button>
-        </div>
-        <div id="projList" style="display:grid; gap:10px;"></div>
+        <div class="card" id="cvListAdmin"></div>
       </section>
-    </div>
+
+      <!-- Vaka Çalışmaları -->
+      <section id="tab-projects" class="tab-pane">
+        <div class="card">
+          <h3 style="margin:0;">Vaka Çalışması Ekle / Düzenle</h3>
+          <div class="row">
+            <label>Başlık <input id="pTitle" /></label>
+            <label>Kategori <input id="pCat" value="LED & Donanım" /></label>
+          </div>
+          <div class="row">
+            <label>Yıl <input id="pYear" value="2026" /></label>
+            <label>Rol <input id="pRole" value="Ürün & Proje Yöneticisi" /></label>
+          </div>
+          <div class="row">
+            <label>Lokasyon <input id="pLoc" value="İstanbul" /></label>
+            <label>Kapak Görsel URL <input id="pImg" /></label>
+          </div>
+          <label>Özet <textarea id="pSummary"></textarea></label>
+          <label>Bağlam &amp; Problem <textarea id="pContext"></textarea></label>
+          <label>Çözüm &amp; Mimari <textarea id="pSolution"></textarea></label>
+          <label>Metrikler (her satır `Değer | Etiket`, örn: `-42% | Arıza Oranı`) <textarea id="pMetrics"></textarea></label>
+          <label>Teslimatlar (virgülle ayır) <input id="pDeliv" placeholder="Design System, Katalog, Prototip" /></label>
+          <label>Galeri Görsel URL'leri (her satır 1 URL) <textarea id="pGallery"></textarea></label>
+          <label>Ek İçerik Bölümleri (her satır `Başlık | Metin`) <textarea id="pSections" style="min-height:110px;"></textarea></label>
+          <div class="actions">
+            <button class="btn" id="saveProjBtn">+ Vaka Kaydet</button>
+            <button class="btn ghost" id="clearProjBtn">Temizle</button>
+          </div>
+        </div>
+        <div class="card" id="projListAdmin"></div>
+      </section>
+
+      <!-- Gemini AI -->
+      <section id="tab-ai" class="tab-pane">
+        <div class="card">
+          <h3 style="margin:0;">Gemini AI ile Tüm Siteyi Güncelle</h3>
+          <textarea id="aiPrompt" style="min-height:120px;" placeholder="Örn: Hakkımda sayfasına yeni bir paragraf ekle veya EmkoLed için yeni bir vaka çalışması oluştur."></textarea>
+          <div class="actions">
+            <button class="btn" id="aiBtn">Gemini ile Uygula</button>
+            <span class="muted" id="aiStatus"></span>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const slugify = (t) => String(t || "proje").toLowerCase().replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "proje";
-    let state = { heroTitle:"MERT", heroEyebrow:"", heroTagline:"", bannerUrl:"", grainOpacity:0.58, projects:[], cvData:[] };
-    let editId = null;
+    const slugify = (t) => String(t || "kayit").toLowerCase().replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "kayit";
+    let state = { heroTitle:"MERT", heroEyebrow:"", heroTagline:"", bannerUrl:"", grainOpacity:0.58, pages:[], projects:[], cvData:[] };
+    let editPageId = null, editCvId = null, editProjId = null;
+
+    const titles = { overview:"Genel Bakış", hero:"Hero & Görünüm", pages:"Menü & Sayfalar", cv:"CV & Deneyimler", projects:"Vaka Çalışmaları", ai:"Gemini AI Asistan" };
+    document.querySelectorAll(".menu button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".menu button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-" + tab).classList.add("active");
+        document.getElementById("paneTitle").textContent = titles[tab] || tab;
+      };
+    });
 
     async function checkSession() {
       const r = await fetch("/api/admin/me");
       if (r.ok) {
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("studio").style.display = "grid";
-        await loadState();
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("appView").style.display = "grid";
+        const sr = await fetch("/api/state");
+        const sd = await sr.json();
+        if (sd?.state) state = sd.state;
+        render();
       }
     }
 
-    async function loadState() {
-      const r = await fetch("/api/state");
-      const d = await r.json();
-      if (d?.state) state = d.state;
-      render();
-    }
-
     function render() {
+      document.getElementById("statProjects").textContent = (state.projects || []).length;
+      document.getElementById("statCv").textContent = (state.cvData || []).length;
+      document.getElementById("statPages").textContent = (state.pages || []).length;
+
       document.getElementById("heroTitle").value = state.heroTitle || "";
       document.getElementById("heroEyebrow").value = state.heroEyebrow || "";
       document.getElementById("heroTagline").value = state.heroTagline || "";
       document.getElementById("bannerUrl").value = state.bannerUrl || "";
       document.getElementById("grainOpacity").value = state.grainOpacity ?? 0.58;
 
-      const cvSel = document.getElementById("cvSelect");
-      const prev = cvSel.value;
-      cvSel.innerHTML = (state.cvData || []).map(c => `<option value="${esc(c.id)}">${esc(c.date)} — ${esc(c.role)}</option>`).join("");
-      if (prev) cvSel.value = prev;
-      loadCvFields();
+      document.getElementById("pagesList").innerHTML = (state.pages || []).map(p => `
+        <div class="list-item">
+          <div><strong>${esc(p.navLabel || p.title)}</strong><div class="muted">/#page/${esc(p.slug)} · ${p.showInNav !== false ? "Menüde" : "Gizli"}</div></div>
+          <div class="actions"><button class="btn ghost" onclick="editPage('${esc(p.id)}')">Düzenle</button><button class="btn ghost" onclick="delPage('${esc(p.id)}')">Sil</button></div>
+        </div>`).join("") || `<div class="muted">Henüz özel sayfa yok.</div>`;
 
-      document.getElementById("projList").innerHTML = (state.projects || []).map(p => `
-        <div class="item">
+      document.getElementById("cvListAdmin").innerHTML = (state.cvData || []).map(c => `
+        <div class="list-item">
+          <div><strong>${esc(c.role)}</strong><div class="muted">${esc(c.date)} · ${esc(c.company)}</div></div>
+          <div class="actions"><button class="btn ghost" onclick="editCv('${esc(c.id)}')">Düzenle</button><button class="btn ghost" onclick="delCv('${esc(c.id)}')">Sil</button></div>
+        </div>`).join("") || `<div class="muted">Henüz deneyim yok.</div>`;
+
+      document.getElementById("projListAdmin").innerHTML = (state.projects || []).map(p => `
+        <div class="list-item">
           <div><strong>${esc(p.title)}</strong><div class="muted">${esc(p.category)} · ${esc(p.year)}</div></div>
-          <div class="actions">
-            <button class="ghost" onclick="editProj('${esc(p.id)}')">Düzenle</button>
-            <button class="ghost" onclick="delProj('${esc(p.id)}')">Sil</button>
-          </div>
-        </div>`).join("");
+          <div class="actions"><button class="btn ghost" onclick="editProj('${esc(p.id)}')">Düzenle</button><button class="btn ghost" onclick="delProj('${esc(p.id)}')">Sil</button></div>
+        </div>`).join("") || `<div class="muted">Henüz vaka çalışması yok.</div>`;
     }
 
-    function loadCvFields() {
-      const c = (state.cvData || []).find(x => x.id === document.getElementById("cvSelect").value) || state.cvData?.[0];
-      if (!c) return;
+    const parsePipe = (txt) => txt.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+      const [a, ...b] = l.split("|");
+      return [a.trim(), b.join("|").trim()];
+    });
+
+    window.editPage = (id) => {
+      const p = state.pages.find(x => x.id === id); if (!p) return;
+      editPageId = id;
+      document.getElementById("pgNav").value = p.navLabel || "";
+      document.getElementById("pgTitle").value = p.title || "";
+      document.getElementById("pgEyebrow").value = p.eyebrow || "";
+      document.getElementById("pgShow").value = String(p.showInNav !== false);
+      document.getElementById("pgSummary").value = p.summary || "";
+      document.getElementById("pgBlocks").value = (p.blocks || []).map(b => `${b.heading} | ${b.body}`).join("\n");
+    };
+    window.delPage = (id) => { state.pages = state.pages.filter(x => x.id !== id); render(); };
+
+    window.editCv = (id) => {
+      const c = state.cvData.find(x => x.id === id); if (!c) return;
+      editCvId = id;
+      document.getElementById("cvDate").value = c.date || "";
+      document.getElementById("cvCity").value = c.city || "";
       document.getElementById("cvRole").value = c.role || "";
+      document.getElementById("cvCompany").value = c.company || "";
+      document.getElementById("cvDesc").value = c.description || "";
       document.getElementById("cvNarrative").value = (c.narrative || []).join("\n");
       document.getElementById("cvHighlights").value = (c.highlights || []).join("\n");
-    }
+    };
+    window.delCv = (id) => { state.cvData = state.cvData.filter(x => x.id !== id); render(); };
 
     window.editProj = (id) => {
-      const p = state.projects.find(x => x.id === id);
-      if (!p) return;
-      editId = id;
+      const p = state.projects.find(x => x.id === id); if (!p) return;
+      editProjId = id;
       document.getElementById("pTitle").value = p.title || "";
       document.getElementById("pCat").value = p.category || "";
       document.getElementById("pYear").value = p.year || "";
+      document.getElementById("pRole").value = p.role || "";
+      document.getElementById("pLoc").value = p.location || "";
       document.getElementById("pImg").value = p.image || "";
       document.getElementById("pSummary").value = p.summary || "";
       document.getElementById("pContext").value = p.context || "";
       document.getElementById("pSolution").value = p.solution || "";
-      document.getElementById("saveProjBtn").textContent = "Değişikliği Güncelle";
+      document.getElementById("pMetrics").value = (p.metrics || []).map(m => `${m.value} | ${m.label}`).join("\n");
+      document.getElementById("pDeliv").value = (p.deliverables || []).join(", ");
+      document.getElementById("pGallery").value = (p.gallery || []).join("\n");
+      document.getElementById("pSections").value = (p.sections || []).map(s => `${s.heading} | ${s.body}`).join("\n");
+    };
+    window.delProj = (id) => { state.projects = state.projects.filter(x => x.id !== id); render(); };
+
+    document.getElementById("savePageBtn").onclick = () => {
+      const title = document.getElementById("pgTitle").value.trim(); if (!title) return;
+      const item = {
+        id: editPageId || ("page-" + Date.now()),
+        slug: slugify(document.getElementById("pgNav").value.trim() || title),
+        navLabel: document.getElementById("pgNav").value.trim() || title,
+        title,
+        eyebrow: document.getElementById("pgEyebrow").value.trim(),
+        showInNav: document.getElementById("pgShow").value === "true",
+        summary: document.getElementById("pgSummary").value.trim(),
+        blocks: parsePipe(document.getElementById("pgBlocks").value).map(([heading, body]) => ({ heading, body }))
+      };
+      state.pages = state.pages || [];
+      if (editPageId) state.pages = state.pages.map(p => p.id === editPageId ? item : p);
+      else state.pages.push(item);
+      editPageId = null; render();
+      document.getElementById("saveStatus").textContent = "Sayfa güncellendi — Tümünü D1'e Kaydet'e bas.";
+    };
+    document.getElementById("clearPageBtn").onclick = () => { editPageId = null; ["pgNav","pgTitle","pgEyebrow","pgSummary","pgBlocks"].forEach(i => document.getElementById(i).value = ""); };
+
+    document.getElementById("saveCvBtn").onclick = () => {
+      const role = document.getElementById("cvRole").value.trim(); if (!role) return;
+      const item = {
+        id: editCvId || ("cv-" + Date.now()),
+        date: document.getElementById("cvDate").value.trim(),
+        city: document.getElementById("cvCity").value.trim() || "İSTANBUL",
+        role,
+        company: document.getElementById("cvCompany").value.trim(),
+        description: document.getElementById("cvDesc").value.trim(),
+        narrative: document.getElementById("cvNarrative").value.split("\n").map(s=>s.trim()).filter(Boolean),
+        highlights: document.getElementById("cvHighlights").value.split("\n").map(s=>s.trim()).filter(Boolean),
+        relatedSlugs: []
+      };
+      state.cvData = state.cvData || [];
+      if (editCvId) state.cvData = state.cvData.map(c => c.id === editCvId ? { ...c, ...item } : c);
+      else state.cvData.unshift(item);
+      editCvId = null; render();
+      document.getElementById("saveStatus").textContent = "Deneyim güncellendi — Tümünü D1'e Kaydet'e bas.";
+    };
+    document.getElementById("clearCvBtn").onclick = () => { editCvId = null; ["cvDate","cvCity","cvRole","cvCompany","cvDesc","cvNarrative","cvHighlights"].forEach(i => document.getElementById(i).value = ""); };
+
+    document.getElementById("saveProjBtn").onclick = () => {
+      const title = document.getElementById("pTitle").value.trim(); if (!title) return;
+      const item = {
+        id: editProjId || ("proj-" + Date.now()),
+        slug: slugify(title),
+        title,
+        category: document.getElementById("pCat").value.trim() || "LED & Donanım",
+        year: document.getElementById("pYear").value.trim() || "2026",
+        role: document.getElementById("pRole").value.trim(),
+        location: document.getElementById("pLoc").value.trim() || "İstanbul",
+        image: document.getElementById("pImg").value.trim(),
+        summary: document.getElementById("pSummary").value.trim(),
+        context: document.getElementById("pContext").value.trim(),
+        solution: document.getElementById("pSolution").value.trim(),
+        metrics: parsePipe(document.getElementById("pMetrics").value).map(([value, label]) => ({ value, label })),
+        deliverables: document.getElementById("pDeliv").value.split(",").map(s=>s.trim()).filter(Boolean),
+        gallery: document.getElementById("pGallery").value.split("\n").map(s=>s.trim()).filter(Boolean),
+        sections: parsePipe(document.getElementById("pSections").value).map(([heading, body]) => ({ heading, body }))
+      };
+      state.projects = state.projects || [];
+      if (editProjId) state.projects = state.projects.map(p => p.id === editProjId ? { ...p, ...item } : p);
+      else state.projects.unshift(item);
+      editProjId = null; render();
+      document.getElementById("saveStatus").textContent = "Vaka çalışması güncellendi — Tümünü D1'e Kaydet'e bas.";
+    };
+    document.getElementById("clearProjBtn").onclick = () => { editProjId = null; ["pTitle","pImg","pSummary","pContext","pSolution","pMetrics","pDeliv","pGallery","pSections"].forEach(i => document.getElementById(i).value = ""); };
+
+    document.getElementById("uploadBannerBtn").onclick = async () => {
+      const f = document.getElementById("uploadFile").files[0]; if (!f) return;
+      const fd = new FormData(); fd.append("file", f);
+      const r = await fetch("/api/admin/upload", { method:"POST", body:fd });
+      const d = await r.json();
+      if (d.ok && d.url) {
+        document.getElementById("bannerUrl").value = d.url;
+        document.getElementById("saveStatus").textContent = "Görsel R2'ye yüklendi — Tümünü D1'e Kaydet'e bas.";
+      }
     };
 
-    window.delProj = (id) => {
-      state.projects = state.projects.filter(x => x.id !== id);
-      render();
-    };
-
-    async function saveAllToD1() {
+    document.getElementById("saveAllBtn").onclick = async () => {
       state.heroTitle = document.getElementById("heroTitle").value;
       state.heroEyebrow = document.getElementById("heroEyebrow").value;
       state.heroTagline = document.getElementById("heroTagline").value;
@@ -189,7 +401,16 @@
       const r = await fetch("/api/admin/state", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(state) });
       const d = await r.json();
       document.getElementById("saveStatus").textContent = d.ok ? "D1'e kaydedildi ✓" : (d.error || "Hata");
-    }
+    };
+
+    document.getElementById("aiBtn").onclick = async () => {
+      document.getElementById("aiStatus").textContent = "Gemini çalışıyor...";
+      const r = await fetch("/api/admin/ai-state", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ prompt: document.getElementById("aiPrompt").value, currentState: state }) });
+      const d = await r.json();
+      if (!d.ok) { document.getElementById("aiStatus").textContent = d.error || "Hata"; return; }
+      state = d.state; render();
+      document.getElementById("aiStatus").textContent = "Hazır! Kontrol edip Tümünü D1'e Kaydet'e bas.";
+    };
 
     document.getElementById("loginBtn").onclick = async () => {
       const r = await fetch("/api/admin/login", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ password: document.getElementById("password").value }) });
@@ -198,64 +419,6 @@
       checkSession();
     };
     document.getElementById("logoutBtn").onclick = async () => { await fetch("/api/admin/logout", { method:"POST" }); location.reload(); };
-    document.getElementById("saveTopBtn").onclick = saveAllToD1;
-    document.getElementById("cvSelect").onchange = loadCvFields;
-    document.getElementById("applyCvBtn").onclick = () => {
-      const c = state.cvData.find(x => x.id === document.getElementById("cvSelect").value);
-      if (!c) return;
-      c.role = document.getElementById("cvRole").value;
-      c.narrative = document.getElementById("cvNarrative").value.split("\n").map(s=>s.trim()).filter(Boolean);
-      c.highlights = document.getElementById("cvHighlights").value.split("\n").map(s=>s.trim()).filter(Boolean);
-      document.getElementById("saveStatus").textContent = "CV güncellendi — D1'e Kaydet'e bas.";
-    };
-    document.getElementById("saveProjBtn").onclick = () => {
-      const item = {
-        id: editId || ("proj-" + Date.now()),
-        slug: slugify(document.getElementById("pTitle").value),
-        title: document.getElementById("pTitle").value.trim(),
-        category: document.getElementById("pCat").value.trim() || "LED & Donanım",
-        year: document.getElementById("pYear").value.trim() || "2026",
-        image: document.getElementById("pImg").value.trim(),
-        summary: document.getElementById("pSummary").value.trim(),
-        context: document.getElementById("pContext").value.trim(),
-        solution: document.getElementById("pSolution").value.trim(),
-        metrics: [{ value: "100%", label: "Tamamlandı" }],
-        deliverables: ["Dokümantasyon"]
-      };
-      if (!item.title) return;
-      if (editId) state.projects = state.projects.map(p => p.id === editId ? { ...p, ...item } : p);
-      else state.projects.unshift(item);
-      editId = null;
-      document.getElementById("saveProjBtn").textContent = "+ Proje Ekle";
-      render();
-      document.getElementById("saveStatus").textContent = "Liste güncellendi — D1'e Kaydet'e bas.";
-    };
-    document.getElementById("clearProjBtn").onclick = () => {
-      editId = null;
-      ["pTitle","pImg","pSummary","pContext","pSolution"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("saveProjBtn").textContent = "+ Proje Ekle";
-    };
-    document.getElementById("uploadBannerBtn").onclick = async () => {
-      const file = document.getElementById("uploadFile").files[0];
-      if (!file) return;
-      const fd = new FormData();
-      fd.append("file", file);
-      const r = await fetch("/api/admin/upload", { method:"POST", body:fd });
-      const d = await r.json();
-      if (d.ok && d.url) {
-        document.getElementById("bannerUrl").value = d.url;
-        document.getElementById("saveStatus").textContent = "Görsel yüklendi — D1'e Kaydet'e bas.";
-      }
-    };
-    document.getElementById("aiBtn").onclick = async () => {
-      document.getElementById("aiStatus").textContent = "Gemini çalışıyor...";
-      const r = await fetch("/api/admin/ai-state", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ prompt: document.getElementById("aiPrompt").value, currentState: state }) });
-      const d = await r.json();
-      if (!d.ok) { document.getElementById("aiStatus").textContent = d.error || "Hata"; return; }
-      state = d.state;
-      render();
-      document.getElementById("aiStatus").textContent = "Hazır! Kontrol edip D1'e Kaydet'e bas.";
-    };
 
     checkSession();
   </script>
