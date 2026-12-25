@@ -14,3 +14,7 @@ database_id = "d9eaf6d1-a490-4dc8-bbbb-3574d33ff919"
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "portfolio-media"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+AI_API_KEY = "AQ.Ab8RN6J5xRvThAPExLMEQ1L6x0JYDuCl6m1dvVJ1z4KQQ2_HPQ"
