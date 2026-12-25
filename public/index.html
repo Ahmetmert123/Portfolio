@@ -21,7 +21,6 @@
       --hero-parallax: 0px;
       --hero-scale: 1.04;
       --radius-lg: 24px;
-      --radius-md: 20px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       color-scheme: dark;
     }
@@ -42,17 +41,15 @@
     .preloader-bar-fill { width: 100%; height: 100%; background: var(--accent-blue); transform-origin: left; transform: scaleX(0); animation: bar 0.9s var(--ease-out) forwards; }
     @keyframes bar { to { transform: scaleX(1); } }
 
-    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; border-bottom: 1px solid var(--line); background: rgba(10,10,11,0.78); backdrop-filter: blur(14px); }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; border-bottom: 1px solid var(--line); background: rgba(10,10,11,0.8); backdrop-filter: blur(14px); }
     .topbar-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; }
     .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent-blue); box-shadow: 0 0 12px var(--accent-blue-glow); }
-    .nav-links { display: none; gap: 28px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: none; gap: 24px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.is-active { color: var(--ink); }
     .clock-pill { display: none; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
     .btn-pill { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
     .btn-pill:hover { border-color: var(--line-strong); background: rgba(244,243,239,0.06); }
-    .btn-pill-solid { background: var(--accent-blue); color: #fff; border-color: transparent; }
     @media (min-width: 768px) { .nav-links { display: flex; } .clock-pill { display: inline-flex; } }
 
     .hero { position: relative; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line); padding: 96px 24px 64px; }
@@ -80,7 +77,7 @@
     .cv-company, .cv-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
     .cv-city-wrap { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
     @media (min-width: 860px) { .cv-city-wrap { justify-content: flex-end; } }
-    .cv-chevron { width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; transition: 0.3s var(--ease-out); }
+    .cv-chevron { width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.3s var(--ease-out); }
     .cv-item.is-open .cv-chevron { transform: rotate(180deg); background: var(--accent-blue); color: #fff; border-color: transparent; }
     .cv-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s var(--ease-out); }
     .cv-item.is-open .cv-panel { grid-template-rows: 1fr; }
@@ -115,19 +112,34 @@
     .project-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
     .project-cta { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; background: var(--accent-blue); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-    .case-view { display: none; padding: 96px 0 80px; min-height: 100vh; }
-    body.is-project-view .portfolio-shell { display: none; }
+    .case-view, .page-view { display: none; padding: 104px 0 80px; min-height: 100vh; }
+    body.is-project-view .portfolio-shell, body.is-page-view .portfolio-shell { display: none; }
     body.is-project-view .case-view { display: block; }
+    body.is-page-view .page-view { display: block; }
+
     .case-hero { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 21/9; max-height: 520px; background: var(--surface); }
     .case-hero img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.16); }
     .case-header { margin-top: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); display: grid; gap: 20px; }
     @media (min-width: 860px) { .case-header { grid-template-columns: 1.6fr 1fr; align-items: end; } }
-    .case-title { margin: 10px 0 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; }
+    .case-title { margin: 10px 0 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; }
     .case-meta-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
     .case-body { margin-top: 40px; display: grid; gap: 36px; }
     @media (min-width: 900px) { .case-body { grid-template-columns: 1.55fr 0.95fr; gap: 48px; } }
     .case-section h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
     .case-section p { margin: 0 0 16px; font-size: 16px; line-height: 1.78; color: rgba(244,243,239,0.88); }
+    .case-extra-block { margin-top: 28px; padding: 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
+    .case-extra-block h4 { margin: 0 0 10px; font-size: 18px; }
+    .case-extra-block p { margin: 0; font-size: 15px; line-height: 1.75; color: rgba(244,243,239,0.84); }
+    .block-quote { margin: 28px 0; padding: 24px 28px; border-left: 3px solid #38bdf8; background: rgba(56,189,248,0.06); border-radius: 0 18px 18px 0; font-size: 20px; font-weight: 500; line-height: 1.5; color: #f4f3ef; }
+    .block-quote cite { display: block; margin-top: 10px; font-size: 12px; font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .block-callout { margin: 24px 0; padding: 22px 24px; border-radius: 18px; border: 1px solid rgba(56,189,248,0.3); background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(17,17,19,0.9)); }
+    .block-callout strong { display: block; margin-bottom: 6px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #7dd3fc; }
+    .block-img-full { margin: 28px 0; }
+    .block-img-full img { width: 100%; border-radius: 20px; border: 1px solid var(--line); filter: grayscale(100%) contrast(1.12); }
+    .block-img-full figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .block-video { margin: 28px 0; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    .block-video iframe { width: 100%; height: 100%; border: 0; }
+    .block-cta-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: var(--accent-blue); color: #fff; font-weight: 600; font-size: 13px; }
     .case-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .case-metric-box { padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
     .case-metric-val { font-size: 24px; font-weight: 800; background: var(--accent-blue); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -138,6 +150,12 @@
     .case-gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); filter: grayscale(100%) contrast(1.14); }
     .case-nav { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .case-nav-card { padding: 22px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); text-align: left; cursor: pointer; }
+
+    .page-blocks { margin-top: 36px; display: grid; gap: 22px; max-width: 820px; }
+    .page-block { padding: 28px 32px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); }
+    .page-block h3 { margin: 0 0 12px; font-size: 22px; }
+    .page-block p { margin: 0; font-size: 16px; line-height: 1.8; color: rgba(244,243,239,0.86); }
+
     .footer { padding: 36px 0 48px; }
     .footer-inner { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   </style>
@@ -152,13 +170,12 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand"><span class="brand-dot"></span><span>MERT.</span></a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="topNav">
         <a href="#deneyim">Deneyim</a>
         <a href="#arsiv">Arşiv</a>
       </nav>
       <div class="nav-actions">
         <span class="clock-pill tabular"><span class="brand-dot"></span><span id="istanbulClock">00:00:00 IST</span></span>
-        <a href="/admin.html" class="btn-pill btn-pill-solid">Admin Panel</a>
       </div>
     </div>
   </header>
@@ -209,6 +226,18 @@
     </footer>
   </div>
 
+  <main id="pageView" class="page-view">
+    <div class="container">
+      <div style="margin-bottom:24px;">
+        <button id="pageBackBtn" type="button" class="btn-pill">&larr; Ana Sayfaya Dön</button>
+      </div>
+      <p id="pageEyebrow" class="section-eyebrow"></p>
+      <h1 id="pageTitle" class="case-title"></h1>
+      <p id="pageSummary" class="section-sub"></p>
+      <div id="pageBlocks" class="page-blocks"></div>
+    </div>
+  </main>
+
   <main id="caseView" class="case-view">
     <div class="container">
       <div style="margin-bottom:24px;">
@@ -233,6 +262,7 @@
           <p id="caseContext"></p>
           <h3>Çözüm &amp; Mimari</h3>
           <p id="caseSolution"></p>
+          <div id="caseExtraSections"></div>
         </div>
         <div class="case-section">
           <h3>Öne Çıkan Çıktılar</h3>
@@ -252,11 +282,11 @@
   <script>
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const FALLBACK = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
-    let state = { heroTitle: "MERT", heroEyebrow: "", heroTagline: "", bannerUrl: "", grainOpacity: 0.58, projects: [], cvData: [] };
+    let state = { heroTitle: "MERT", heroEyebrow: "", heroTagline: "", bannerUrl: "", grainOpacity: 0.58, pages: [], projects: [], cvData: [] };
     let activeCategory = "Tümü";
     let openCvId = null;
 
-    setTimeout(() => document.getElementById("preloader").classList.add("is-done"), 950);
+    setTimeout(() => document.getElementById("preloader").classList.add("is-done"), 900);
 
     function updateClock() {
       try {
@@ -284,15 +314,50 @@
       syncRoute();
     }
 
+    function renderNav() {
+      const nav = document.getElementById("topNav");
+      const customLinks = (state.pages || [])
+        .filter(p => p.showInNav !== false)
+        .map(p => `<a href="#page/${esc(p.slug)}">${esc(p.navLabel || p.title)}</a>`)
+        .join("");
+      nav.innerHTML = `<a href="#deneyim">Deneyim</a><a href="#arsiv">Arşiv</a>${customLinks}`;
+    }
+
+    function renderRichBlocks(blocks) {
+      return (blocks || []).map(b => {
+        const type = b.type || "text";
+        if (type === "quote") {
+          return `<blockquote class="block-quote">“${esc(b.body || b.text || "")}”${b.author ? `<cite>${esc(b.author)}</cite>` : ""}</blockquote>`;
+        }
+        if (type === "callout") {
+          return `<div class="block-callout"><strong>${esc(b.heading || "Not")}</strong><p style="margin:0;">${esc(b.body || "")}</p></div>`;
+        }
+        if (type === "image") {
+          return `<figure class="block-img-full"><img src="${esc(b.url || "")}" alt="${esc(b.caption || "")}" loading="lazy" />${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+        }
+        if (type === "gallery") {
+          const urls = String(b.urls || "").split("\n").map(s => s.trim()).filter(Boolean);
+          return `<div class="case-gallery" style="margin:24px 0;">${urls.map(u => `<img src="${esc(u)}" loading="lazy" />`).join("")}</div>`;
+        }
+        if (type === "video") {
+          return `<div class="block-video"><iframe src="${esc(b.url || "")}" allowfullscreen loading="lazy"></iframe></div>`;
+        }
+        if (type === "button") {
+          return `<div style="margin:20px 0;"><a class="block-cta-btn" href="${esc(b.url || "#")}" target="_blank" rel="noopener">${esc(b.label || "İncele")} &rarr;</a></div>`;
+        }
+        return `<div class="case-extra-block">${b.heading ? `<h4>${esc(b.heading)}</h4>` : ""}<p>${esc(b.body || "")}</p></div>`;
+      }).join("");
+    }
+
     function renderAll() {
+      renderNav();
       document.getElementById("heroTitle").textContent = state.heroTitle || "MERT";
       document.getElementById("heroEyebrow").textContent = state.heroEyebrow || "";
       document.getElementById("heroTagline").textContent = state.heroTagline || "";
       if (state.bannerUrl) document.getElementById("heroBg").style.backgroundImage = `url("${state.bannerUrl}")`;
       document.documentElement.style.setProperty("--grain-opacity", String(state.grainOpacity ?? 0.58));
 
-      const cvList = document.getElementById("cvList");
-      cvList.innerHTML = (state.cvData || []).map(item => {
+      document.getElementById("cvList").innerHTML = (state.cvData || []).map(item => {
         const isOpen = openCvId === item.id;
         const paras = (item.narrative || []).map(p => `<p>${esc(p)}</p>`).join("");
         const bullets = (item.highlights || []).map(h => `<li>${esc(h)}</li>`).join("");
@@ -306,7 +371,7 @@
               <div class="cv-date tabular">${esc(item.date)}</div>
               <div><h3 class="cv-role">${esc(item.role)}</h3><p class="cv-company">${esc(item.company)}</p></div>
               <p class="cv-desc">${esc(item.description)}</p>
-              <div class="cv-city-wrap"><span>${esc(item.city)}</span><span class="cv-chevron">&#8964;</span></div>
+              <div class="cv-city-wrap"><span>${esc(item.city)}</span><span class="cv-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
             </button>
             <div class="cv-panel"><div class="cv-panel-inner">
               <div class="cv-prose-wrap">
@@ -345,36 +410,56 @@
 
     function syncRoute() {
       const h = window.location.hash || "";
-      if (!h.startsWith("#project/")) {
-        document.body.classList.remove("is-project-view");
+      document.body.classList.remove("is-project-view", "is-page-view");
+
+      if (h.startsWith("#page/")) {
+        const slug = decodeURIComponent(h.slice("#page/".length));
+        const page = (state.pages || []).find(p => p.slug === slug);
+        if (!page) return;
+        document.body.classList.add("is-page-view");
+        document.getElementById("pageEyebrow").textContent = page.eyebrow || "";
+        document.getElementById("pageTitle").textContent = page.title || "";
+        document.getElementById("pageSummary").textContent = page.summary || "";
+        document.getElementById("pageBlocks").innerHTML = (page.blocks || []).map(b =>
+          `<div class="page-block"><h3>${esc(b.heading)}</h3><p>${esc(b.body)}</p></div>`
+        ).join("");
+        window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
-      const slug = decodeURIComponent(h.slice("#project/".length));
-      const idx = (state.projects || []).findIndex(p => p.slug === slug);
-      if (idx === -1) { document.body.classList.remove("is-project-view"); return; }
-      const p = state.projects[idx];
-      const prev = state.projects[(idx - 1 + state.projects.length) % state.projects.length];
-      const next = state.projects[(idx + 1) % state.projects.length];
-      document.body.classList.add("is-project-view");
-      document.getElementById("caseHeroImg").src = p.image || FALLBACK;
-      document.getElementById("caseCategory").textContent = p.category || "";
-      document.getElementById("caseTitle").textContent = p.title || "";
-      document.getElementById("caseLead").textContent = p.summary || "";
-      document.getElementById("caseYear").textContent = p.year || "";
-      document.getElementById("caseRole").textContent = p.role || "";
-      document.getElementById("caseLocation").textContent = p.location || "";
-      document.getElementById("caseContext").textContent = p.context || p.summary || "";
-      document.getElementById("caseSolution").textContent = p.solution || "";
-      document.getElementById("caseMetrics").innerHTML = (p.metrics || []).map(m =>
-        `<div class="case-metric-box"><div class="case-metric-val tabular">${esc(m.value)}</div><div class="case-metric-lbl">${esc(m.label)}</div></div>`
-      ).join("");
-      document.getElementById("caseDeliverables").innerHTML = (p.deliverables || []).map(d => `<span class="chip">${esc(d)}</span>`).join("");
-      document.getElementById("caseGallery").innerHTML = (p.gallery || []).map(src => `<img src="${esc(src)}" loading="lazy" />`).join("");
-      document.getElementById("prevCaseTitle").textContent = prev.title;
-      document.getElementById("nextCaseTitle").textContent = next.title;
-      document.getElementById("prevCaseBtn").onclick = () => { window.location.hash = `#project/${encodeURIComponent(prev.slug)}`; };
-      document.getElementById("nextCaseBtn").onclick = () => { window.location.hash = `#project/${encodeURIComponent(next.slug)}`; };
-      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (h.startsWith("#project/")) {
+        const slug = decodeURIComponent(h.slice("#project/".length));
+        const idx = (state.projects || []).findIndex(p => p.slug === slug);
+        if (idx === -1) return;
+        const p = state.projects[idx];
+        const prev = state.projects[(idx - 1 + state.projects.length) % state.projects.length];
+        const next = state.projects[(idx + 1) % state.projects.length];
+        document.body.classList.add("is-project-view");
+        document.getElementById("caseHeroImg").src = p.image || FALLBACK;
+        document.getElementById("caseCategory").textContent = p.category || "";
+        document.getElementById("caseTitle").textContent = p.title || "";
+        document.getElementById("caseLead").textContent = p.summary || "";
+        document.getElementById("caseYear").textContent = p.year || "";
+        document.getElementById("caseRole").textContent = p.role || "";
+        document.getElementById("caseLocation").textContent = p.location || "";
+        document.getElementById("caseContext").textContent = p.context || p.summary || "";
+        document.getElementById("caseSolution").textContent = p.solution || "";
+        document.getElementById("caseExtraSections").innerHTML = renderRichBlocks(p.blocks || p.sections || []);
+        document.getElementById("caseMetrics").innerHTML = (p.metrics || []).map(m =>
+          `<div class="case-metric-box"><div class="case-metric-val tabular">${esc(m.value)}</div><div class="case-metric-lbl">${esc(m.label)}</div></div>`
+        ).join("");
+        document.getElementById("caseDeliverables").innerHTML = (p.deliverables || []).map(d =>
+          `<span class="chip">${esc(d)}</span>`
+        ).join("");
+        document.getElementById("caseGallery").innerHTML = (p.gallery || []).map(g =>
+          `<img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy" />`
+        ).join("");
+        document.getElementById("prevCaseTitle").textContent = prev.title;
+        document.getElementById("nextCaseTitle").textContent = next.title;
+        document.getElementById("prevCaseBtn").onclick = () => { window.location.hash = `#project/${encodeURIComponent(prev.slug)}`; };
+        document.getElementById("nextCaseBtn").onclick = () => { window.location.hash = `#project/${encodeURIComponent(next.slug)}`; };
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     }
 
     document.getElementById("cvList").addEventListener("click", (e) => {
@@ -397,6 +482,10 @@
     document.getElementById("backBtn").addEventListener("click", () => {
       history.pushState(null, "", "#arsiv");
       document.body.classList.remove("is-project-view");
+    });
+    document.getElementById("pageBackBtn").addEventListener("click", () => {
+      history.pushState(null, "", "#top");
+      document.body.classList.remove("is-page-view");
     });
     window.addEventListener("hashchange", syncRoute);
 
