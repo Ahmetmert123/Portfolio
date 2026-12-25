@@ -38,13 +38,19 @@ async function verifySession(request, env) {
 }
 
 const DEFAULT_STATE = {
-  heroTitle: "MERT",
+  heroTitle: "Ahmet Mert Özcan",
   heroEyebrow: "PRODUCT & PROJECT MANAGEMENT · İSTANBUL",
   heroTagline:
     "LED ekran üretim hatları, NovaStar kontrol sistemleri ve yüksek kontrastlı dijital arayüzler arasında sade, kalıcı ürünler kurguluyorum.",
   bannerUrl:
     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
   grainOpacity: 0.58,
+  contact: {
+    phone: "",
+    email: "",
+    linkedin: "",
+    behance: ""
+  },
   pages: [
     {
       id: "page-about",
@@ -59,12 +65,10 @@ const DEFAULT_STATE = {
         {
           heading: "Çalışma Disiplinim",
           body: "İstanbul merkezli olarak endüstriyel LED ekran üretim hatları, NovaStar video pipeline kurulumları ve B2B kontrol arayüzleri üzerine çalışıyorum."
-        },
-        {
-          heading: "Tasarım ve Ürün Anlayışı",
-          body: "Bir ürünün sadece çalışması değil, operatörler ve son kullanıcılar tarafından zahmetsiz okunabilmesi gerekir."
         }
-      ]
+      ],
+      customHtml: "",
+      customJs: ""
     }
   ],
   projects: [
@@ -74,14 +78,11 @@ const DEFAULT_STATE = {
       title: "LED Üretim Hattı Yönetimi",
       category: "LED & Donanım",
       year: "2025",
-      role: "Ürün & Proje Yöneticisi",
+      role: "Ürün & Proje Müdürü",
       location: "İstanbul",
-      summary:
-        "Modüler iç ve dış mekân kabinler için 48 saatlik burn-in testi, kalite kontrol ve saha kabul standartları.",
-      context:
-        "Farklı tedarikçilerden gelen LED modül ve güç kaynaklarının saha kurulumlarında tutarsız renk ve erken arıza oranları üretmesi nedeniyle tek tip bir kabul hattına ihtiyaç duyuldu.",
-      solution:
-        "BOM doğrulama adımlarını, otomatik 48 saatlik burn-in protokolünü ve seri bazlı izlenebilirlik kayıtlarını tek operasyon akışında birleştirdim.",
+      summary: "Modüler iç ve dış mekân kabinler için 48 saatlik burn-in testi, kalite kontrol ve saha kabul standartları.",
+      context: "Farklı tedarikçilerden gelen LED modül ve güç kaynaklarının saha kurulumlarında tutarsız renk ve erken arıza oranları üretmesi nedeniyle tek tip bir kabul hattına ihtiyaç duyuldu.",
+      solution: "BOM doğrulama adımlarını, otomatik 48 saatlik burn-in protokolünü ve seri bazlı izlenebilirlik kayıtlarını tek operasyon akışında birleştirdim.",
       metrics: [
         { value: "-42%", label: "Saha İlk Kurulum Arızası" },
         { value: "48s", label: "Standart Burn-In Döngüsü" }
@@ -91,105 +92,84 @@ const DEFAULT_STATE = {
         "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80",
         "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
       ],
-      blocks: [
-        {
-          type: "text",
-          heading: "Saha Geri Bildirimi & İterasyon",
-          body: "İlk 3 aylık saha kurulum kayıtları incelenerek en sık karşılaşılan güç kaynağı ve şerit kablo arızaları ayrıştırıldı."
-        }
-      ],
-      image:
-        "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80"
-    },
-    {
-      id: "proj-novastar",
-      slug: "novastar-kontrol-video-pipeline",
-      title: "NovaStar Kontrol & Video Pipeline",
-      category: "LED & Donanım",
-      year: "2025",
-      role: "Teknik Proje Lideri",
-      location: "İstanbul",
-      summary:
-        "Alıcı kart firmware eşitleme, renk kalibrasyonu ve yüksek çözünürlüklü çoklu sahne senkronizasyonu.",
-      context:
-        "Büyük ölçekli sahne ve mimari projelerde farklı parti kartların yan yana gelmesi gri tonlarda kayma oluşturuyordu.",
-      solution:
-        "Kalibrasyon profillerini merkezi şablonlara bağlayan standart bir pipeline kurguladım.",
-      metrics: [
-        { value: "3.2x", label: "Daha Hızlı Devreye Alma" },
-        { value: "ΔE < 1.5", label: "Panel Renk Tutarlılığı" }
-      ],
-      deliverables: ["Firmware Matrisi", "Kalibrasyon Rehberi", "Sahne Şablonu"],
-      gallery: [
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
-      ],
       blocks: [],
-      image:
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
-    },
-    {
-      id: "proj-b2b-ui",
-      slug: "b2b-kontrol-paneli-arayuzu",
-      title: "B2B Kontrol Paneli Arayüzü",
-      category: "UI/UX & Tasarım",
-      year: "2024",
-      role: "Lead UI/UX Tasarımcısı",
-      location: "İstanbul",
-      summary:
-        "Operatörler için koyu monokrom arayüz, gerçek zamanlı durum izleme ve erişilebilir bileşen mimarisi.",
-      context:
-        "Kontrol odalarında uzun vardiyalarda çalışan ekiplerin kritik alarmları yoğun tablolarda gözden kaçırması en büyük riskti.",
-      solution:
-        "Önceliklendirilmiş durum katmanları ve tek bakışta okunabilen kart hiyerarşisi tasarladım.",
-      metrics: [
-        { value: "-54%", label: "Alarm Müdahale Süresi" },
-        { value: "98%", label: "Operatör Benimseme" }
-      ],
-      deliverables: ["Design System", "Operatör Prototipi", "Erişilebilirlik Kılavuzu"],
-      gallery: [
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
-      ],
-      blocks: [],
-      image:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+      customHtml: "",
+      customJs: "",
+      image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80"
     }
   ],
   cvData: [
     {
       id: "cv-1",
-      date: "2024 – GÜNÜMÜZ",
-      role: "Ürün & Proje Yöneticisi",
-      company: "LED Ekran & Donanım Teknolojileri",
+      date: "1 HAZİRAN 2026 – DEVAM EDİYOR",
+      role: "Ürün ve Proje Müdürü",
+      company: "Emkotech (EmkoLED Proje Departmanı)",
       description:
-        "Endüstriyel LED ekran üretim süreçleri, kontrol elektroniği standardizasyonu ve saha teslimat mimarisi.",
+        "EmkoLED Proje Departmanı’nın S&OP, CPQ, SAP entegreli ERP, tedarikçi ağı, uçtan uca proje teslimatı ve ürün yönetimi (SKU, Roadmap, NPI, P&L, GTM) süreçlerinin yönetimi.",
       city: "İSTANBUL",
-      duration: "2+ Yıl",
-      scope: "NPI, QA, Video Pipeline",
+      duration: "Devam Ediyor",
+      scope: "S&OP, CPQ, SAP API, NPI/OEM, Landed Cost, P&L, GTM, KAM",
       narrative: [
-        "Üretim hattı ile saha mühendisliği arasındaki geri bildirim döngüsünü kısaltarak kabin teslimat kalitesini standartlaştırdım.",
-        "Tedarikçi denetimlerinden son kullanıcı eğitimine kadar tüm aşamalarda tek bir teknik dokümantasyon dili oturttum."
+        "Emkotech bünyesinde kurulan EmkoLED Proje Departmanı’nda; LED ekran merkezli profesyonel görüntüleme çözümlerini tek çatı altında toplayarak tekliften teslimata ve satış sonrası SLA süreçlerine uzanan tüm S&OP akışını yönetiyorum.",
+        "Aynı zamanda özel projeleri 100+ SKU’luk üretime hazır standart portföye dönüştürüp Çin merkezli OEM/ODM, landed cost fiyatlama, SAP Service Layer API entegrasyonu ve GTM süreçlerini uçtan uca yürütüyorum."
       ],
       highlights: [
-        "48 saatlik burn-in ve kabul protokolünü zorunlu hat standardına dönüştürdüm.",
-        "NovaStar alıcı kart ve kalibrasyon profilleri için tekrarlanabilir şablonlar oluşturdum."
+        "CRM Tabanlı Teklif (CPQ) Platformu: En kapsamlı projeler için dahi 15 dakikayı geçmeyen teklif hazırlama süresi ve ekipler arası ölçeklendirme.",
+        "Departman İçi ERP & SAP API Entegrasyonu: SAP Service Layer API bağlantısıyla stok, sipariş, cari ve post-delivery P&L kontrolü (~120 aktif LED ekran operasyonu).",
+        "Tarayıcı Tabanlı İç Araçlar & Merkezi CRM: 20+ tarayıcı tabanlı simülasyon ve tek amaçlı iç uygulamayla (vibecoding) operasyonların dijitalleştirilmesi.",
+        "Tedarikçi Ağı & Taşeron Yönetimi: 100+ kalemlik komponent grubunun her biri için 5+ alternatif tedarikçi, üretim standartları, İSG ve kalite uyum denetimi.",
+        "Uçtan Uca Proje Disiplini & KAM: Milestone, change request, RAID, UAT/FAT/SAT ve ıslak imzalı teslim; stratejik müşterilerde upsell/cross-sell.",
+        "Proje → SKU Ürünleştirme & Segmentasyon: 100+ SKU’luk üretime hazır liste; fiyat/performans ve yüksek performans segmentasyonu.",
+        "Ürün Yol Haritası & Önceliklendirme: Pazar/rakip analizi ve saha görüşmeleriyle RICE/MoSCoW tabanlı roadmap ve backlog yönetimi.",
+        "PRD, Kullanıcı Hikayeleri & Erken IT Entegrasyonu: Test aşamasında iç yazılım entegrasyonlarının tamamlanıp ürünün sahaya hazır indirilmesi.",
+        "NPI, OEM/ODM & Lansman Sonrası İzleme (UAT): Çin merkezli üretimlerde MOQ bazlı marj simülasyonu, numune–doküman revizyonları ve UAT takibi.",
+        "Landed Cost, P&L & Ürün KPI Yönetimi: Nihai landed cost fiyatlama, donanım/yazılım RMA ayrıştırması, brüt kâr marjı ve EOL/stok eritme takibi.",
+        "GTM, Sales Enablement & End-User Barter: B2B tanıtım filmleri, fuar lansmanları, battlecard eğitimleri ve kurumlarla barter/tohumlama."
       ],
-      relatedSlugs: ["led-uretim-hatti-yonetimi", "novastar-kontrol-video-pipeline"]
+      relatedSlugs: ["led-uretim-hatti-yonetimi"]
     },
     {
       id: "cv-2",
-      date: "2022 – 2024",
-      role: "Pazarlama Yöneticisi & Sanat Yönetmeni",
-      company: "B2B Teknoloji & Endüstriyel Ürünler",
+      date: "MAYIS 2025 – HAZİRAN 2026",
+      role: "Art Director & Marketing Executive",
+      company: "Emko Eğitim Çözümleri — Emkotech",
       description:
-        "Ürün konumlandırma, monokrom görsel dil, lansman prodüksiyonları ve fuar deneyimi yönetimi.",
+        "Çoklu ürün UI tasarımı, OEM yazılım entegrasyonu, EmkoLearn (LMS), baskı/matbaa, fuar operasyonu, prodüksiyon kalite onayı ve dijital pazarlama yönetimi.",
       city: "İSTANBUL",
-      duration: "2 Yıl",
-      scope: "Kimlik, Lansman, Fuar",
+      duration: "1+ Yıl",
+      scope: "UI/OEM, LMS, Baskı & Matbaa, Fuar, Prodüksiyon, Dijital Reklam",
       narrative: [
-        "Teknik karmaşıklığı yüksek donanım ürünlerini sade, editoryal bir anlatıyla konumlandırdım."
+        "Emko Eğitim Çözümleri bünyesinde farklı ürün gruplarının UI tasarımlarından EmkoLearn (LMS) platformuna, ürün mimarisinden fuar ve lansman operasyonlarına kadar tüm marka ve pazarlama akışını yönettim."
       ],
       highlights: [
-        "Uluslararası fuarlarda demo akışı ve görsel kimlik bütünlüğünü yönettim."
+        "Çoklu Ürün UI Tasarımı & OEM Entegrasyonu: Farklı ürün gruplarına özel UI tasarımlarının sıfırdan hazırlanması ve üretici yazılım ekipleriyle koordineli uygulanması.",
+        "Ürün Mimarisi, İsimlendirme & Lansman Kurgusu: Ürün kategorizasyonu, isimlendirme sistemi ve etkinliklere entegre çevik ürün lansmanları.",
+        "EmkoLearn (LMS) Platformu: Uçtan uca UI tasarımı, iç yazılım ekibiyle geliştirme süreci ve tüm eğitim içeriklerinin üretilmesi.",
+        "Baskı Tasarımı, Son Okuma & Matbaa Yönetimi: Katalog/broşür tasarımı, baskı öncesi son okumalar, onaylar ve matbaa süreçleri.",
+        "Fuar & Etkinlik Operasyonu: Stand baskı malzemeleri, ekran içi döngü videoları ve etkinlik sabahı eksiksiz saha teslimatı.",
+        "Prodüksiyon & Sosyal Medya Kalite Onayı: Video ekiplerinin organizasyonu ve kurguların marka/kalite onayından geçirilmesi.",
+        "Dijital Reklam Koordinasyonu & Bütçe Takibi: Kampanya koordinasyonu, lead kalitesi ve bütçe takibi.",
+        "Pazarlama Ekibi & Dijital Varlıklar: Emkshop görsel standartları ve ayrı ürün/proje yapısına zemin hazırlayan iş akışları."
+      ],
+      relatedSlugs: []
+    },
+    {
+      id: "cv-3",
+      date: "MAYIS 2024 – MAYIS 2025",
+      role: "Görsel İletişim Tasarımcısı",
+      company: "Emko Eğitim Çözümleri — Emkotech",
+      description:
+        "Kurumsal kimliğin sıfırdan oluşturulması; Emko Smart Lock Pro, Emkotech.com ve EmkoLogin arayüz tasarımları, basılı materyaller ve video prodüksiyonu.",
+      city: "İSTANBUL",
+      duration: "1 Yıl",
+      scope: "Kurumsal Kimlik, UI/UX, Katalog, Video, Motion",
+      narrative: [
+        "Emkotech markasının görsel kimliğini sıfırdan inşa ederek dijital ürün arayüzleri, basılı kataloglar ve saha/ürün video prodüksiyonlarını tek elden yürüttüm."
+      ],
+      highlights: [
+        "Kurumsal Kimlik & Ürün/Dijital Tasarım: Kurumsal kimliğin sıfırdan oluşturulması; Emko Smart Lock Pro, Emkotech.com ve EmkoLogin görsel ve arayüz tasarımları.",
+        "Baskılı Materyal & Katalog Üretimi: Kataloglar başta olmak üzere tüm basılı materyallerin tek başına tasarlanması ve üretime hazırlanması.",
+        "Sosyal Medya & Video Prodüksiyonu: Sosyal medya içerik yönetimi, saha/ürün video çekimleri, motion ve grafik üretimleri."
       ],
       relatedSlugs: []
     }
@@ -321,7 +301,7 @@ export default {
       }
       const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
       const sys =
-        "Sen bir portfolyo CMS asistanısın. Sana verilen mevcut JSON state'i kullanıcının Türkçe talimatına göre güncelle ve SADECE geçerli, tam JSON state nesnesini döndür (projects, cvData, pages alanlarını koru).";
+        "Sen bir portfolyo CMS asistanısın. Sana verilen mevcut JSON state'i kullanıcının Türkçe talimatına göre güncelle ve SADECE geçerli, tam JSON state nesnesini döndür (projects, cvData, pages, contact alanlarını koru).";
       const aiRes = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.AI_API_KEY)}`,
         {
