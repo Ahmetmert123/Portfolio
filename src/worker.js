@@ -80,9 +80,12 @@ const DEFAULT_STATE = {
       year: "2025",
       role: "Ürün & Proje Müdürü",
       location: "İstanbul",
-      summary: "Modüler iç ve dış mekân kabinler için 48 saatlik burn-in testi, kalite kontrol ve saha kabul standartları.",
-      context: "Farklı tedarikçilerden gelen LED modül ve güç kaynaklarının saha kurulumlarında tutarsız renk ve erken arıza oranları üretmesi nedeniyle tek tip bir kabul hattına ihtiyaç duyuldu.",
-      solution: "BOM doğrulama adımlarını, otomatik 48 saatlik burn-in protokolünü ve seri bazlı izlenebilirlik kayıtlarını tek operasyon akışında birleştirdim.",
+      summary:
+        "Modüler iç ve dış mekân kabinler için 48 saatlik burn-in testi, kalite kontrol ve saha kabul standartları.",
+      context:
+        "Farklı tedarikçilerden gelen LED modül ve güç kaynaklarının saha kurulumlarında tutarsız renk ve erken arıza oranları üretmesi nedeniyle tek tip bir kabul hattına ihtiyaç duyuldu.",
+      solution:
+        "BOM doğrulama adımlarını, otomatik 48 saatlik burn-in protokolünü ve seri bazlı izlenebilirlik kayıtlarını tek operasyon akışında birleştirdim.",
       metrics: [
         { value: "-42%", label: "Saha İlk Kurulum Arızası" },
         { value: "48s", label: "Standart Burn-In Döngüsü" }
@@ -95,7 +98,8 @@ const DEFAULT_STATE = {
       blocks: [],
       customHtml: "",
       customJs: "",
-      image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80"
+      image:
+        "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80"
     }
   ],
   cvData: [
@@ -201,7 +205,8 @@ const DEFAULT_STATE = {
         "Grafik tasarım ve hareketli görüntü prodüksiyonlarını çekimden kurguya uçtan uca kurgulama.",
       city: "İSTANBUL",
       duration: "1.5+ Yıl",
-      scope: "After Effects, Premiere Pro, Photoshop, Illustrator, InDesign, Kamera - Gimball",
+      scope:
+        "After Effects, Premiere Pro, Photoshop, Illustrator, InDesign, Kamera - Gimball",
       narrative: [
         "Dark İstanbul bünyesinde saha çekimlerinden kurgu ve motion tasarımına kadar marka anlatılarını uçtan uca kurguladım."
       ],
@@ -352,9 +357,13 @@ export default {
 
     if (pathname === "/api/state" && request.method === "GET") {
       try {
-        if (!env.DB) return Response.json({ ok: true, state: DEFAULT_STATE, source: "no-db" });
+        if (!env.DB) {
+          return Response.json({ ok: true, state: DEFAULT_STATE, source: "no-db" });
+        }
         await ensureTable(env);
-        const row = await env.DB.prepare("SELECT json_data FROM portfolio_state WHERE id = 1").first();
+        const row = await env.DB.prepare(
+          "SELECT json_data FROM portfolio_state WHERE id = 1"
+        ).first();
         if (row && row.json_data) {
           const parsed = JSON.parse(row.json_data);
           return Response.json({
@@ -363,16 +372,30 @@ export default {
               ...DEFAULT_STATE,
               ...parsed,
               contact: { ...DEFAULT_STATE.contact, ...(parsed.contact || {}) },
-              cvData: Array.isArray(parsed.cvData) && parsed.cvData.length ? parsed.cvData : DEFAULT_STATE.cvData,
-              education: Array.isArray(parsed.education) && parsed.education.length ? parsed.education : DEFAULT_STATE.education,
-              references: Array.isArray(parsed.references) && parsed.references.length ? parsed.references : DEFAULT_STATE.references
+              cvData:
+                Array.isArray(parsed.cvData) && parsed.cvData.length
+                  ? parsed.cvData
+                  : DEFAULT_STATE.cvData,
+              education:
+                Array.isArray(parsed.education) && parsed.education.length
+                  ? parsed.education
+                  : DEFAULT_STATE.education,
+              references:
+                Array.isArray(parsed.references) && parsed.references.length
+                  ? parsed.references
+                  : DEFAULT_STATE.references
             },
             source: "d1"
           });
         }
         return Response.json({ ok: true, state: DEFAULT_STATE, source: "default" });
       } catch (err) {
-        return Response.json({ ok: true, state: DEFAULT_STATE, source: "fallback", error: String(err) });
+        return Response.json({
+          ok: true,
+          state: DEFAULT_STATE,
+          source: "fallback",
+          error: String(err)
+        });
       }
     }
 
@@ -383,7 +406,10 @@ export default {
       const obj = await env.MEDIA.get(key);
       if (!obj) return new Response("Not found", { status: 404 });
       const headers = new Headers();
-      headers.set("Content-Type", obj.httpMetadata?.contentType || "application/octet-stream");
+      headers.set(
+        "Content-Type",
+        obj.httpMetadata?.contentType || "application/octet-stream"
+      );
       headers.set("Cache-Control", "public, max-age=86400");
       return new Response(obj.body, { headers });
     }
@@ -391,7 +417,10 @@ export default {
     if (pathname === "/api/admin/login" && request.method === "POST") {
       const { password } = await request.json().catch(() => ({}));
       if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
-        return Response.json({ ok: false, error: "Sunucu değişkenleri eksik." }, { status: 500 });
+        return Response.json(
+          { ok: false, error: "Sunucu değişkenleri eksik." },
+          { status: 500 }
+        );
       }
       if (password !== env.ADMIN_PASSWORD) {
         return Response.json({ ok: false, error: "Şifre hatalı." }, { status: 401 });
@@ -416,7 +445,9 @@ export default {
 
     if (pathname.startsWith("/api/admin/")) {
       const isAuthed = await verifySession(request, env);
-      if (!isAuthed) return Response.json({ ok: false, error: "Yetkisiz." }, { status: 401 });
+      if (!isAuthed) {
+        return Response.json({ ok: false, error: "Yetkisiz." }, { status: 401 });
+      }
     }
 
     if (pathname === "/api/admin/me" && request.method === "GET") {
@@ -438,13 +469,17 @@ export default {
     }
 
     if (pathname === "/api/admin/upload" && request.method === "POST") {
-      if (!env.MEDIA) return Response.json({ ok: false, error: "R2 binding eksik." }, { status: 500 });
+      if (!env.MEDIA) {
+        return Response.json({ ok: false, error: "R2 binding eksik." }, { status: 500 });
+      }
       const form = await request.formData();
       const file = form.get("file");
       if (!file || typeof file === "string") {
         return Response.json({ ok: false, error: "Dosya bulunamadı." }, { status: 400 });
       }
-      const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const ext = (file.name.split(".").pop() || "png")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
       const key = `portfolio/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
       await env.MEDIA.put(key, file.stream(), {
         httpMetadata: { contentType: file.type || "application/octet-stream" }
@@ -459,15 +494,22 @@ export default {
 
     if (pathname === "/api/admin/ai-state" && request.method === "POST") {
       const { prompt, currentState } = await request.json().catch(() => ({}));
-      if (!prompt) return Response.json({ ok: false, error: "Prompt boş olamaz." }, { status: 400 });
+      if (!prompt) {
+        return Response.json({ ok: false, error: "Prompt boş olamaz." }, { status: 400 });
+      }
       if (!env.AI_API_KEY) {
-        return Response.json({ ok: false, error: "AI_API_KEY tanımlı değil." }, { status: 500 });
+        return Response.json(
+          { ok: false, error: "AI_API_KEY tanımlı değil." },
+          { status: 500 }
+        );
       }
       const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
       const sys =
         "Sen bir portfolyo CMS asistanısın. Sana verilen mevcut JSON state'i kullanıcının Türkçe talimatına göre güncelle ve SADECE geçerli, tam JSON state nesnesini döndür (projects, cvData, education, references, pages, contact alanlarını koru).";
       const aiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(env.AI_API_KEY)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent?key=${encodeURIComponent(env.AI_API_KEY)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -477,7 +519,11 @@ export default {
               {
                 role: "user",
                 parts: [
-                  { text: `Mevcut State: ${JSON.stringify(currentState || DEFAULT_STATE)}\n\nİstek: ${prompt}` }
+                  {
+                    text: `Mevcut State: ${JSON.stringify(
+                      currentState || DEFAULT_STATE
+                    )}\n\nİstek: ${prompt}`
+                  }
                 ]
               }
             ],
@@ -497,13 +543,13 @@ export default {
         const nextState = JSON.parse(rawText);
         return Response.json({ ok: true, state: nextState });
       } catch {
-        return Response.json({ ok: false, error: "Model geçerli JSON döndürmedi." }, { status: 502 });
+        return Response.json(
+          { ok: false, error: "Model geçerli JSON döndürmedi." },
+          { status: 502 }
+        );
       }
     }
 
     return env.ASSETS.fetch(request);
   }
 };
-```[cite: 1]
-
-D1'de önceden kayıtlı `portfolio_state` (`id = 1`) varsa yeni `cvData`, `education`, `references` ve `contact` alanlarının görünmesi için admin panelinden bir kez **Kaydet** yapman (veya o satırı sıfırlaman) yeterli.
