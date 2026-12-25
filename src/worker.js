@@ -58,11 +58,11 @@ const DEFAULT_STATE = {
       blocks: [
         {
           heading: "Çalışma Disiplinim",
-          body: "İstanbul merkezli olarak endüstriyel LED ekran üretim hatları, NovaStar video pipeline kurulumları ve B2B kontrol arayüzleri üzerine çalışıyorum. Karmaşık teknik süreçleri sade, ölçülebilir ve sahada karşılığı olan sistemlere dönüştürmeye odaklanıyorum."
+          body: "İstanbul merkezli olarak endüstriyel LED ekran üretim hatları, NovaStar video pipeline kurulumları ve B2B kontrol arayüzleri üzerine çalışıyorum."
         },
         {
           heading: "Tasarım ve Ürün Anlayışı",
-          body: "Bir ürünün sadece çalışması değil, operatörler ve son kullanıcılar tarafından zahmetsiz okunabilmesi gerekir. Bu nedenle donanım teslimat standartlarıyla dijital arayüz dilini tek bir bütün olarak ele alıyorum."
+          body: "Bir ürünün sadece çalışması değil, operatörler ve son kullanıcılar tarafından zahmetsiz okunabilmesi gerekir."
         }
       ]
     }
@@ -91,10 +91,11 @@ const DEFAULT_STATE = {
         "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80",
         "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
       ],
-      sections: [
+      blocks: [
         {
+          type: "text",
           heading: "Saha Geri Bildirimi & İterasyon",
-          body: "İlk 3 aylık saha kurulum kayıtları incelenerek en sık karşılaşılan güç kaynağı ve şerit kablo arızaları ayrıştırıldı; kabul testi eşikleri güncellendi."
+          body: "İlk 3 aylık saha kurulum kayıtları incelenerek en sık karşılaşılan güç kaynağı ve şerit kablo arızaları ayrıştırıldı."
         }
       ],
       image:
@@ -111,9 +112,9 @@ const DEFAULT_STATE = {
       summary:
         "Alıcı kart firmware eşitleme, renk kalibrasyonu ve yüksek çözünürlüklü çoklu sahne senkronizasyonu.",
       context:
-        "Büyük ölçekli sahne ve mimari projelerde farklı parti kartların yan yana gelmesi gri tonlarda kayma ve frame yırtılması oluşturuyordu.",
+        "Büyük ölçekli sahne ve mimari projelerde farklı parti kartların yan yana gelmesi gri tonlarda kayma oluşturuyordu.",
       solution:
-        "Kalibrasyon profillerini merkezi şablonlara bağlayan ve devreye alma süresini kısaltan standart bir pipeline kurguladım.",
+        "Kalibrasyon profillerini merkezi şablonlara bağlayan standart bir pipeline kurguladım.",
       metrics: [
         { value: "3.2x", label: "Daha Hızlı Devreye Alma" },
         { value: "ΔE < 1.5", label: "Panel Renk Tutarlılığı" }
@@ -122,7 +123,7 @@ const DEFAULT_STATE = {
       gallery: [
         "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
       ],
-      sections: [],
+      blocks: [],
       image:
         "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
     },
@@ -139,7 +140,7 @@ const DEFAULT_STATE = {
       context:
         "Kontrol odalarında uzun vardiyalarda çalışan ekiplerin kritik alarmları yoğun tablolarda gözden kaçırması en büyük riskti.",
       solution:
-        "Önceliklendirilmiş durum katmanları, klavye odaklı kısayollar ve tek bakışta okunabilen kart hiyerarşisi tasarladım.",
+        "Önceliklendirilmiş durum katmanları ve tek bakışta okunabilen kart hiyerarşisi tasarladım.",
       metrics: [
         { value: "-54%", label: "Alarm Müdahale Süresi" },
         { value: "98%", label: "Operatör Benimseme" }
@@ -148,7 +149,7 @@ const DEFAULT_STATE = {
       gallery: [
         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
       ],
-      sections: [],
+      blocks: [],
       image:
         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
     }
